@@ -1,0 +1,3053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mandala Cendekia - OSIS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+  body {
+    background-image: linear-gradient(rgba(244, 246, 249, 0.35), rgba(244, 246, 249, 0.35)), 
+                      url('https://lh3.googleusercontent.com/d/1UT-_W5TBp5BAaHjNW7aqdt3bldHDN5ca=w1920');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: cover;
+    min-height: 100vh;
+  }
+  .sidebar { min-height: 100vh; background: rgba(30, 41, 59, 0.95); color: #fff; }
+  .sidebar a { color: #cbd5e1; text-decoration: none; padding: 12px 15px; display: block; border-radius: 6px; margin-bottom: 4px; }
+  .sidebar a:hover, .sidebar a.active { background: #334155; color: #fff; font-weight: 500; }
+  .card { border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background-color: rgba(255, 255, 255, 0.95); }
+  
+  .logo-login { 
+    max-width: 170px; 
+    height: auto; 
+    margin: 0 auto 15px auto; 
+    display: block; 
+  }
+
+  .user-avatar { width: 70px; height: 70px; object-fit: cover; border-radius: 50%; border: 3px solid #38bdf8; }
+  .user-avatar-lg { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 4px solid #0284c7; }
+  
+  @media print {
+    @page {
+      size: 215mm 330mm;
+      margin: 8mm;
+    }
+
+    html, body {
+      width: 215mm !important;
+      min-height: 330mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+    }
+
+    body {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .no-print { display: none !important; }
+
+    #dashboard-section,
+    #dashboard-section .container-fluid,
+    #dashboard-section .row,
+    #dashboard-section .col-md-10 {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    #dashboard-section .col-md-10 {
+      flex: 0 0 100% !important;
+    }
+
+    .print-area {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+
+    #tab-rekap-pembina {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #tab-rekap-pembina > .card {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 5mm !important;
+      border: 1px solid #ccc !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+
+    #tbl-rekap-pembina-main {
+      width: 100% !important;
+      max-width: 100% !important;
+      table-layout: fixed !important;
+      margin: 0 !important;
+      font-size: 8.5pt !important;
+      border-collapse: collapse !important;
+    }
+
+    #tbl-rekap-pembina-main th:nth-child(1),
+    #tbl-rekap-pembina-main td:nth-child(1) { width: 4% !important; }
+    #tbl-rekap-pembina-main th:nth-child(2),
+    #tbl-rekap-pembina-main td:nth-child(2) { width: 18% !important; }
+    #tbl-rekap-pembina-main th:nth-child(3),
+    #tbl-rekap-pembina-main td:nth-child(3) { width: 21% !important; }
+    #tbl-rekap-pembina-main th:nth-child(4),
+    #tbl-rekap-pembina-main td:nth-child(4) { width: 13% !important; }
+    #tbl-rekap-pembina-main th:nth-child(5),
+    #tbl-rekap-pembina-main td:nth-child(5),
+    #tbl-rekap-pembina-main th:nth-child(6),
+    #tbl-rekap-pembina-main td:nth-child(6),
+    #tbl-rekap-pembina-main th:nth-child(7),
+    #tbl-rekap-pembina-main td:nth-child(7),
+    #tbl-rekap-pembina-main th:nth-child(8),
+    #tbl-rekap-pembina-main td:nth-child(8) { width: 6% !important; }
+    #tbl-rekap-pembina-main th:nth-child(9),
+    #tbl-rekap-pembina-main td:nth-child(9) { width: 8% !important; }
+    #tbl-rekap-pembina-main th:nth-child(10),
+    #tbl-rekap-pembina-main td:nth-child(10) { width: 10% !important; }
+
+    #tbl-rekap-pembina-main th,
+    #tbl-rekap-pembina-main td {
+      padding: 5px 4px !important;
+      vertical-align: middle !important;
+      overflow-wrap: anywhere !important;
+      word-break: normal !important;
+      white-space: normal !important;
+    }
+
+    #tbl-rekap-pembina-main thead th {
+      font-size: 8pt !important;
+      line-height: 1.15 !important;
+    }
+
+    #tbl-rekap-pembina-main tbody td {
+      font-size: 8pt !important;
+      line-height: 1.25 !important;
+    }
+
+    #tbl-rekap-pembina-main .badge {
+      font-size: 7.5pt !important;
+      white-space: nowrap !important;
+    }
+
+    #tbl-rekap-pembina-main tr {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+
+    #tab-rekap-pembina .d-print-block {
+      margin-bottom: 4mm !important;
+    }
+
+    #tab-rekap-pembina .d-print-block h4 {
+      margin-bottom: 2mm !important;
+      font-size: 14pt !important;
+    }
+
+    #tab-rekap-pembina .d-print-block p {
+      margin-bottom: 1mm !important;
+      font-size: 9pt !important;
+    }
+
+    .card {
+      box-shadow: none !important;
+    }
+  }
+
+  .surat-status { font-size: .82rem; }
+  .surat-table th { white-space: nowrap; }
+  .surat-table td { vertical-align: middle; }
+  .surat-number { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+  .surat-refreshing { opacity: .65; pointer-events: none; }
+
+  /* =========================================================
+     RESPONSIVE HP / ANDROID
+     Desktop tetap menggunakan tampilan dan aturan yang ada.
+     Aturan berikut hanya aktif pada layar <= 767px.
+     ========================================================= */
+  @media (max-width: 767.98px) {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-attachment: scroll;
+      background-position: center top;
+      background-size: auto 100%;
+    }
+
+    #login-section {
+      width: 100%;
+      max-width: 100%;
+      margin-top: 1.25rem !important;
+      padding-left: .75rem;
+      padding-right: .75rem;
+    }
+
+    #login-section .col-md-4 {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    #login-section .card {
+      padding: 1.25rem !important;
+      border-radius: 14px;
+    }
+
+    .logo-login {
+      max-width: 135px;
+      margin-bottom: 10px;
+    }
+
+    #dashboard-section > .container-fluid {
+      padding: 0 !important;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    #dashboard-section > .container-fluid > .row {
+      display: block;
+      margin: 0;
+    }
+
+    /* Sidebar menjadi header/menu horizontal pada HP. */
+    #dashboard-section .sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      width: 100%;
+      min-height: auto;
+      padding: .65rem .7rem !important;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 3px 12px rgba(0,0,0,.18);
+    }
+
+    #dashboard-section .sidebar > div:first-child {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      text-align: left !important;
+      margin-bottom: .55rem !important;
+    }
+
+    #dashboard-section .sidebar > div:first-child .user-avatar {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      margin-bottom: 0 !important;
+    }
+
+    #dashboard-section .sidebar > div:first-child h6 {
+      font-size: .9rem;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    #dashboard-section .sidebar > div:first-child span {
+      font-size: .72rem !important;
+      display: block;
+      margin-top: 2px;
+    }
+
+    #dashboard-section .sidebar hr {
+      display: none;
+    }
+
+    #dashboard-section .sidebar nav {
+      display: flex;
+      gap: .4rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: .1rem 0 .25rem;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #dashboard-section .sidebar nav a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: .48rem .7rem;
+      margin: 0;
+      border-radius: 999px;
+      font-size: .78rem;
+      line-height: 1.25;
+    }
+
+    #dashboard-section .col-md-10 {
+      width: 100%;
+      max-width: 100%;
+      padding: .85rem !important;
+    }
+
+    .tab-content > h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin-bottom: .35rem;
+    }
+
+    .tab-content > p {
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.10);
+    }
+
+    .card.p-4 {
+      padding: 1rem !important;
+    }
+
+    .card.p-3 {
+      padding: .85rem !important;
+    }
+
+    #tab-absensi .row,
+    #tab-jurnal .row,
+    #tab-berkas .row,
+    #tab-anggota .row,
+    #tab-sekbid .row,
+    #tab-profil .row {
+      --bs-gutter-x: .75rem;
+      --bs-gutter-y: .75rem;
+    }
+
+    #tab-kalender .d-flex.justify-content-between,
+    #tab-pengumuman .d-flex.justify-content-between,
+    #tab-surat .d-flex.justify-content-between,
+    #tab-rekap .d-flex.justify-content-between,
+    #tab-rekap-pembina .d-flex.justify-content-between {
+      align-items: flex-start !important;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+
+    #tab-kalender .d-flex.gap-2,
+    #tab-surat .d-flex.gap-2 {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    #tab-kalender .d-flex.gap-2 .btn,
+    #tab-surat .d-flex.gap-2 .btn {
+      flex: 1 1 auto;
+    }
+
+    /* Tabel aman digeser horizontal tanpa membuat halaman melebar. */
+    .tab-content table {
+      min-width: 680px;
+      margin-bottom: 0;
+    }
+
+    .tab-content .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+    }
+
+    .tab-content > .card {
+      overflow-x: auto;
+    }
+
+    /* Kalender tetap proporsional dan dapat digeser bila diperlukan. */
+    #tab-kalender .card {
+      overflow-x: hidden;
+    }
+
+    #tabel-kalender {
+      min-width: 700px;
+      table-layout: fixed;
+    }
+
+    #tabel-kalender th,
+    #tabel-kalender td {
+      font-size: .72rem;
+      padding: .45rem .35rem;
+    }
+
+    #tabel-kalender td {
+      height: 86px !important;
+      min-height: 86px !important;
+    }
+
+    #kalender-bulan-judul {
+      font-size: 1rem;
+    }
+
+    /* Statistik rekap menjadi dua kolom pada HP. */
+    #tab-rekap .row.mb-4 {
+      --bs-gutter-x: .6rem;
+      --bs-gutter-y: .6rem;
+    }
+
+    #tab-rekap .row.mb-4 > [class*="col-"] {
+      flex: 0 0 50%;
+      width: 50%;
+    }
+
+    #tab-rekap .row.mb-4 .card {
+      padding: .8rem !important;
+    }
+
+    #tab-rekap .row.mb-4 h2 {
+      font-size: 1.45rem;
+    }
+
+    /* Download Berkas tetap rapi, termasuk uploader dan tombol aksi. */
+    #tab-berkas .card {
+      overflow-x: auto;
+    }
+
+    #tab-berkas table {
+      min-width: 700px;
+    }
+
+    #tab-berkas th,
+    #tab-berkas td {
+      padding: .55rem .45rem;
+      font-size: .8rem;
+      vertical-align: middle;
+    }
+
+    #tab-berkas td:nth-child(4) .badge {
+      white-space: normal;
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    #tab-berkas td:last-child {
+      white-space: nowrap;
+    }
+
+    #tab-berkas td:last-child .btn {
+      margin-bottom: .2rem;
+    }
+
+    #tab-profil .user-avatar-lg {
+      width: 105px;
+      height: 105px;
+    }
+
+    #tab-profil table {
+      min-width: 0;
+      width: 100%;
+    }
+
+    #tab-profil table td {
+      padding: .35rem .25rem;
+      font-size: .84rem;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-dialog {
+      margin: .5rem;
+      max-width: calc(100% - 1rem);
+    }
+
+    .modal-body {
+      padding: .85rem !important;
+      overflow-x: auto;
+    }
+
+    .modal-body table {
+      min-width: 650px;
+    }
+
+    .btn {
+      min-height: 38px;
+    }
+
+    .form-control,
+    .form-select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  @media (max-width: 420px) {
+    #dashboard-section .col-md-10 {
+      padding: .65rem !important;
+    }
+
+    #dashboard-section .sidebar nav a {
+      font-size: .72rem;
+      padding: .42rem .58rem;
+    }
+
+    .tab-content > h3 {
+      font-size: 1.05rem;
+    }
+
+    #tab-kalender .d-flex.gap-2 .btn {
+      padding-left: .5rem;
+      padding-right: .5rem;
+      font-size: .78rem;
+    }
+  }
+
+
+  /* Filter jabatan pada Rekap Anggota (Pembina) */
+  #menuFilterJabatanPembina { max-height: 320px; overflow-y: auto; }
+  .filter-jabatan-pembina-list { max-height: 235px; overflow-y: auto; }
+  .filter-jabatan-pembina-item { display:flex; align-items:center; gap:.45rem; padding:.35rem .45rem; border-radius:.35rem; cursor:pointer; margin:0; font-size:.9rem; }
+  .filter-jabatan-pembina-item:hover { background:rgba(13,110,253,.08); }
+
+  .dispensasi-nav-group > a { margin-bottom: 3px !important; }
+  .dispensasi-submenu { padding-left: 12px; border-left: 2px solid rgba(255,255,255,.15); margin: 0 0 6px 8px; }
+  .dispensasi-submenu a { font-size: .92rem; padding: 8px 10px !important; margin-bottom: 2px !important; }
+  .dispensasi-student-list { max-height: 330px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  .dispensasi-student-item { display:flex; align-items:center; padding:8px 10px; background:#fff; border:1px solid #dee2e6; border-radius:8px; cursor:pointer; margin:0; }
+  .dispensasi-student-item:hover { background:#f8f9fa; }
+  @media (max-width: 767.98px) {
+    .dispensasi-student-list { grid-template-columns: 1fr; max-height: 300px; }
+    #tab-dispensasi-buat .card, #tab-dispensasi-riwayat .card { border-radius: 12px; }
+    #tab-dispensasi-buat h3, #tab-dispensasi-riwayat h3 { font-size: 1.25rem; }
+    #tab-dispensasi-buat .btn, #tab-dispensasi-riwayat .btn { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN FORM -->
+<div id="login-section" class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card p-4 text-center">
+        <img src="https://lh3.googleusercontent.com/d/1ylCT6a7gIzC-lT-CTd306f-P2yaOleJq" alt="Logo Mandala Cendekia" class="logo-login">
+        <h4 class="fw-bold text-primary mb-1">MANDALA CENDEKIA</h4>
+        <p class="text-muted small mb-4">Sistem Absensi & Jurnal OSIS</p>
+        <form id="formLogin" onsubmit="handleLogin(event)" class="text-start">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" id="loginUser" class="form-control" required placeholder="Masukkan username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="loginPass" class="form-control" required placeholder="Masukkan password">
+          </div>
+          <button type="submit" id="btnLogin" class="btn btn-primary w-100">Masuk</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div id="dashboard-section" class="d-none">
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-2 sidebar p-3 no-print">
+        <div class="text-center mb-3">
+          <img id="sidebar-avatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="user-avatar mb-2" alt="Foto Profil">
+          <h6 class="fw-bold text-white mb-0" id="user-display-name">Mandala Cendekia</h6>
+          <span class="small text-warning" id="user-info"></span>
+        </div>
+        <hr class="border-secondary my-2">
+        <nav>
+          <a href="#" id="nav-absensi" class="active" onclick="switchTab('absensi', event)">Input Absensi</a>
+          <a href="#" id="nav-jurnal" onclick="switchTab('jurnal', event)">Jurnal Kegiatan</a>
+          <a href="#" id="nav-rekap" onclick="switchTab('rekap', event)">Rekap Absensi</a>
+          <a href="#" id="nav-kalender" onclick="switchTab('kalender', event)">Kalender Kegiatan</a>
+          <a href="#" id="nav-pengumuman" onclick="switchTab('pengumuman', event)">Pengumuman</a>
+          
+          <!-- Menu Khusus Admin / Pembina OSIS -->
+          <a href="#" id="nav-rekap-pembina" class="d-none text-info font-weight-bold" onclick="switchTab('rekap-pembina', event)">★ Rekap Anggota (Pembina)</a>
+          <a href="#" id="nav-surat" class="d-none text-warning fw-bold" onclick="switchTab('surat', event)">★ Penomoran Surat</a>
+          <a href="#" id="nav-anggota" class="d-none" onclick="switchTab('anggota', event)">Kelola Anggota</a>
+          <a href="#" id="nav-sekbid" class="d-none" onclick="switchTab('sekbid', event)">Kelola Sekbid</a>
+          
+          <a href="#" id="nav-berkas" onclick="switchTab('berkas', event)">Download Berkas</a>
+          <div id="nav-dispensasi-group" class="dispensasi-nav-group">
+            <a href="#" id="nav-dispensasi" class="fw-bold text-warning" onclick="toggleDispensasiMenu(event)"><i class="bi bi-file-earmark-text me-1"></i> Dispensasi <i id="dispensasi-chevron" class="bi bi-chevron-down float-end"></i></a>
+            <div id="dispensasi-submenu" class="dispensasi-submenu d-none">
+              <a href="#" id="nav-dispensasi-buat" onclick="switchTab('dispensasi-buat', event)"><i class="bi bi-plus-circle me-1"></i> Buat Dispensasi</a>
+              <a href="#" id="nav-dispensasi-riwayat" onclick="switchTab('dispensasi-riwayat', event)"><i class="bi bi-clock-history me-1"></i> Riwayat Dispensasi</a>
+            </div>
+          </div>
+          <a href="#" id="nav-profil" class="text-success font-weight-bold" onclick="switchTab('profil', event)">Profil Saya</a>
+          <hr class="border-secondary my-3">
+          <a href="#" class="text-danger" onclick="logout()">Keluar</a>
+        </nav>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-10 p-4">
+        
+        <!-- Tab Absensi -->
+        <div id="tab-absensi" class="tab-content">
+          <h3>Input Absensi Kehadiran</h3>
+          <div class="row mt-3">
+            <div id="box-pembina-kegiatan" class="col-md-6 mb-3 d-none">
+              <div class="card p-4 border-primary">
+                <h5 class="fw-bold text-primary mb-2">Setting Jenis Kegiatan (Pembina)</h5>
+                <p class="text-muted small">Isi nama kegiatan agar otomatis tersinkron ke seluruh anggota untuk melakukan absensi.</p>
+                <div class="input-group">
+                  <input type="text" id="inputJenisKegiatan" class="form-control" placeholder="Contoh: Rapat Evaluasi / Kerja Bakti">
+                  <button class="btn btn-primary" onclick="simpanJenisKegiatan()">Simpan Kegiatan</button>
+                </div>
+                <div class="mt-2 text-end">
+                  <button class="btn btn-sm btn-outline-danger" onclick="kosongkanJenisKegiatan()">Kosongkan Kegiatan</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card p-4">
+                <div id="container-kegiatan-aktif" class="mb-3 p-3 bg-light rounded border d-none">
+                  <span class="text-muted small d-block mb-1">Jenis Kegiatan Saat Ini:</span>
+                  <span id="label-kegiatan-aktif" class="badge bg-primary fs-6 text-wrap text-start"></span>
+                </div>
+
+                <form onsubmit="handleAbsensiSubmit(event)">
+                  <div class="mb-3">
+                    <label class="form-label">Status Kehadiran</label>
+                    <select id="absenStatus" class="form-select" required>
+                      <option value="Hadir">Hadir</option>
+                      <option value="Izin">Izin</option>
+                      <option value="Sakit">Sakit</option>
+                      <option value="Alpha">Alpha</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Keterangan</label>
+                    <textarea id="absenKet" class="form-control" rows="3" placeholder="Alasan izin / sakit / keterangan lainnya"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-success w-100">Kirim Absensi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Jurnal -->
+        <div id="tab-jurnal" class="tab-content d-none">
+          <h3>Jurnal Kegiatan OSIS</h3>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="card p-3">
+                <h5 id="jurnal-form-title" class="mb-3">Tambah Kegiatan</h5>
+                <form onsubmit="handleJurnalSubmit(event)">
+                  <input type="hidden" id="jurnalId">
+                  <input type="hidden" id="jurnalExistingFoto">
+                  
+                  <div class="mb-3">
+                    <label class="form-label">Nama Kegiatan</label>
+                    <input type="text" id="jurnalKegiatan" class="form-control" required placeholder="Contoh: Rapat Harian">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Catatan / Hasil</label>
+                    <textarea id="jurnalCatatan" class="form-control" rows="3" placeholder="Hasil/notulensi kegiatan"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Upload Foto Kegiatan <span class="text-muted small">(Opsional, maks 500 KB)</span></label>
+                    <input type="file" id="jurnalFoto" class="form-control" accept="image/*" onchange="validateFileSize(this)">
+                  </div>
+                  <button type="submit" id="btnSubmitJurnal" class="btn btn-primary w-100">Simpan Jurnal</button>
+                  <button type="button" class="btn btn-link text-secondary w-100 mt-1" onclick="resetJurnalForm()">Batal</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="card p-3">
+                <h5 class="mb-3">Riwayat Kegiatan</h5>
+                <table class="table table-striped align-middle">
+                  <thead>
+                    <tr>
+                      <th>Tgl</th>
+                      <th>Kegiatan</th>
+                      <th>Sekbid</th>
+                      <th>Catatan</th>
+                      <th>Foto</th>
+                      <th style="width: 120px;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-jurnal"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Rekap Absensi Umum -->
+        <div id="tab-rekap" class="tab-content d-none print-area">
+          <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+            <h3>Rekap Absensi Umum</h3>
+            <button class="btn btn-secondary" onclick="window.print()">Cetak Halaman Ini</button>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-3">
+              <div class="card bg-success text-white p-3 text-center">
+                <h6 class="mb-1">Hadir</h6>
+                <h2 id="total-hadir" class="m-0 fw-bold">0</h2>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-warning text-dark p-3 text-center">
+                <h6 class="mb-1">Izin</h6>
+                <h2 id="total-izin" class="m-0 fw-bold">0</h2>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-info text-white p-3 text-center">
+                <h6 class="mb-1">Sakit</h6>
+                <h2 id="total-sakit" class="m-0 fw-bold">0</h2>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-danger text-white p-3 text-center">
+                <h6 class="mb-1">Alpha</h6>
+                <h2 id="total-alpha" class="m-0 fw-bold">0</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-3">
+            <h5 class="mb-3 fw-bold">Riwayat Log Kehadiran</h5>
+            <table class="table table-bordered align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 50px;">No</th>
+                  <th>Waktu / Tanggal Absensi</th>
+                  <th>Nama Pengurus</th>
+                  <th>Sekbid</th>
+                  <th>Jabatan</th>
+                  <th>Status Kehadiran</th>
+                  <th>Keterangan / Alasan</th>
+                  <th>Jenis Kegiatan</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-rekap"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB KHUSUS: REKAP AKUMULASI ANGGOTA (PEMBINA) -->
+        <div id="tab-rekap-pembina" class="tab-content d-none print-area">
+          <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+            <div>
+              <h3>Rekap Akumulasi Kehadiran Anggota</h3>
+              <p class="text-muted small mb-0">Halaman khusus Pembina OSIS untuk memantau dan mengunduh akumulasi kehadiran seluruh pengurus.</p>
+            </div>
+            <div>
+              <button class="btn btn-outline-success me-2" onclick="downloadCSV('tbl-rekap-pembina-main', 'Rekap_Kehadiran_Anggota_OSIS.csv')">Download Excel / CSV</button>
+              <button class="btn btn-primary" onclick="window.print()">Cetak Rekap</button>
+            </div>
+          </div>
+
+          <!-- FILTRASI BERDASARKAN JENIS KEGIATAN, JABATAN, DAN URUTAN KEHADIRAN -->
+          <div class="card p-3 mb-3 no-print bg-light border">
+            <div class="row align-items-center">
+              <div class="col-md-3"><label class="form-label fw-bold mb-0">Filter Jenis Kegiatan:</label></div>
+              <div class="col-md-6"><select id="filterJenisKegiatanPembina" class="form-select" onchange="filterRekapPembinaByKegiatan()"><option value="ALL">-- Semua Jenis Kegiatan --</option></select></div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold mb-1">Filter Jabatan:</label>
+                <div class="dropdown">
+                  <button class="btn btn-outline-secondary w-100 text-start d-flex justify-content-between align-items-center" type="button" id="btnFilterJabatanPembina" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><span id="labelFilterJabatanPembina">Semua Jabatan</span><i class="bi bi-chevron-down"></i></button>
+                  <div id="menuFilterJabatanPembina" class="dropdown-menu p-2 w-100" aria-labelledby="btnFilterJabatanPembina">
+                    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom"><span class="small fw-bold">Pilih Jabatan</span><div class="d-flex gap-1"><button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="setSemuaFilterJabatanPembina(true)">Semua</button><button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="setSemuaFilterJabatanPembina(false)">Kosong</button></div></div>
+                    <div id="listFilterJabatanPembina" class="filter-jabatan-pembina-list"><div class="small text-muted">Memuat jabatan...</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mt-3 mt-md-0"><label class="form-label fw-bold mb-1">Urutan Kehadiran:</label><select id="filterUrutanKehadiranPembina" class="form-select" onchange="filterRekapPembinaByKegiatan()"><option value="HADIR_DESC">Sering Hadir → Tidak Hadir</option><option value="HADIR_ASC">Tidak Hadir → Sering Hadir</option></select></div>
+              <div class="col-md-3 mt-3 mt-md-0 text-end"><button class="btn btn-sm btn-outline-secondary" onclick="resetFilterRekapPembina()">Reset Filter</button></div>
+            </div>
+          </div>
+
+          <div class="card p-4">
+            <div class="text-center mb-3 d-none d-print-block">
+              <h4 class="fw-bold">LAPORAN AKUMULASI KEHADIRAN ANGGOTA OSIS</h4>
+              <p>MANDALA CENDEKIA</p>
+              <p id="print-filter-info" class="small text-muted"></p>
+            </div>
+            <table id="tbl-rekap-pembina-main" class="table table-bordered align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th style="width: 40px;">No</th>
+                  <th>Nama Pengurus</th>
+                  <th>Sekbid</th>
+                  <th>Jabatan</th>
+                  <th class="text-center text-success">Hadir</th>
+                  <th class="text-center text-warning">Izin</th>
+                  <th class="text-center text-info">Sakit</th>
+                  <th class="text-center text-danger">Alpha</th>
+                  <th class="text-center">Total Absen</th>
+                  <th class="text-center">% Kehadiran</th>
+                  <th class="text-center no-print">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-body-rekap-pembina"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB KALENDER KEGIATAN -->
+        <div id="tab-kalender" class="tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h3 class="mb-1">Kalender Kegiatan</h3>
+              <p class="text-muted mb-0">Jadwal dan catatan kegiatan yang tersinkron untuk seluruh akun.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary" type="button" onclick="ubahBulanKalender(-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="btn btn-outline-primary" type="button" onclick="keBulanKalenderHariIni()">Hari Ini</button>
+              <button class="btn btn-outline-secondary" type="button" onclick="ubahBulanKalender(1)"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="card p-3">
+            <div class="text-center mb-3">
+              <h4 id="kalender-bulan-judul" class="fw-bold mb-0">-</h4>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0" id="tabel-kalender">
+                <thead class="table-dark">
+                  <tr>
+                    <th class="text-center" style="width:14%">Minggu</th>
+                    <th class="text-center" style="width:14%">Senin</th>
+                    <th class="text-center" style="width:14%">Selasa</th>
+                    <th class="text-center" style="width:14%">Rabu</th>
+                    <th class="text-center" style="width:14%">Kamis</th>
+                    <th class="text-center" style="width:14%">Jumat</th>
+                    <th class="text-center" style="width:14%">Sabtu</th>
+                  </tr>
+                </thead>
+                <tbody id="body-kalender"></tbody>
+              </table>
+            </div>
+            <div class="small text-muted mt-3"><i class="bi bi-info-circle"></i> Catatan kalender dapat dilihat semua akun. Penambahan, perubahan, dan penghapusan hanya tersedia untuk Pembina OSIS/Admin.</div>
+          </div>
+        </div>
+
+        <!-- TAB PENGUMUMAN -->
+        <div id="tab-pengumuman" class="tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h3 class="mb-1">Pengumuman</h3>
+              <p class="text-muted mb-0">Informasi terpusat yang tersinkron ke seluruh akun.</p>
+            </div>
+            <button id="btn-tambah-pengumuman" class="btn btn-primary d-none" type="button" onclick="bukaFormPengumuman()"><i class="bi bi-plus-circle"></i> Tambah Pengumuman</button>
+          </div>
+          <div id="box-form-pengumuman" class="card p-3 mb-3 d-none">
+            <h5 id="judul-form-pengumuman" class="mb-3">Tambah Pengumuman</h5>
+            <form onsubmit="simpanPengumumanUI(event)">
+              <input type="hidden" id="pengumumanId">
+              <div class="row">
+                <div class="col-md-3 mb-3">
+                  <label class="form-label">Tanggal</label>
+                  <input type="date" id="pengumumanTanggal" class="form-control" required>
+                </div>
+                <div class="col-md-9 mb-3">
+                  <label class="form-label">Judul</label>
+                  <input type="text" id="pengumumanJudul" class="form-control" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Isi Pengumuman</label>
+                <textarea id="pengumumanIsi" class="form-control" rows="4" required></textarea>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="pengumumanAktif" checked>
+                <label class="form-check-label" for="pengumumanAktif">Tampilkan sebagai pengumuman aktif</label>
+              </div>
+              <button class="btn btn-primary" type="submit">Simpan</button>
+              <button class="btn btn-link text-secondary" type="button" onclick="tutupFormPengumuman()">Batal</button>
+            </form>
+          </div>
+          <div id="list-pengumuman" class="row g-3"></div>
+        </div>
+
+        <!-- TAB PENOMORAN SURAT RESMI OSIS -->
+        <div id="tab-surat" class="tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h3 class="mb-1">Manajemen Penomoran Surat Resmi OSIS</h3>
+              <p class="text-muted mb-0">Data terhubung langsung ke Spreadsheet Surat yang ditentukan.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary" type="button" onclick="loadSurat(true)">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+              </button>
+              <button class="btn btn-primary" type="button" onclick="resetSuratForm(); bukaFormSurat()">
+                <i class="bi bi-plus-circle"></i> Buat Nomor Surat Baru
+              </button>
+            </div>
+          </div>
+
+          <div id="surat-connection-alert" class="alert alert-success py-2 surat-status mb-3">
+            <i class="bi bi-cloud-check"></i>
+            <span id="surat-connection-text">Menghubungkan ke Spreadsheet Surat...</span>
+          </div>
+
+          <div id="surat-form-card" class="card p-4 mb-4 d-none">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 id="surat-form-title" class="fw-bold mb-0">Buat Nomor Surat Baru</h5>
+              <button type="button" class="btn-close" aria-label="Tutup" onclick="tutupFormSurat()"></button>
+            </div>
+
+            <form onsubmit="handleSuratSubmit(event)">
+              <input type="hidden" id="suratId">
+
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label class="form-label fw-bold">Tanggal Surat</label>
+                  <input type="date" id="suratTanggal" class="form-control" required>
+                </div>
+
+                <div class="col-md-8 mb-3">
+                  <label class="form-label fw-bold">No. Surat</label>
+                  <div class="input-group">
+                    <input type="text" id="suratNo" class="form-control surat-number"
+                           required placeholder="Contoh: 001/UND/OSIS/VIII/2026">
+                    <button class="btn btn-outline-primary" type="button"
+                            onclick="generateNomorSurat(event)">Otomatis</button>
+                  </div>
+                  <div class="form-text">Nomor otomatis hanya sebagai saran dan tetap dapat diedit.</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Jenis Surat</label>
+                  <input type="text" id="suratJenis" class="form-control"
+                         list="jenisSuratOptions" required placeholder="Contoh: Surat Undangan">
+                  <datalist id="jenisSuratOptions">
+                    <option value="Surat Undangan">
+                    <option value="Surat Keputusan">
+                    <option value="Surat Tugas">
+                    <option value="Surat Permohonan">
+                    <option value="Surat Pemberitahuan">
+                  </datalist>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Tujuan Surat</label>
+                  <input type="text" id="suratTujuan" class="form-control" required
+                         placeholder="Contoh: Kepala Sekolah / Pengurus OSIS">
+                </div>
+
+                <div class="col-md-12 mb-3">
+                  <label class="form-label fw-bold">Perihal / Agenda</label>
+                  <textarea id="suratPerihal" class="form-control" rows="2" required
+                            placeholder="Perihal surat..."></textarea>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" id="btnSubmitSurat" class="btn btn-success">
+                  <i class="bi bi-save"></i> Simpan ke Spreadsheet
+                </button>
+                <button type="button" class="btn btn-secondary"
+                        onclick="resetSuratForm(); tutupFormSurat()">Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Daftar Surat Resmi OSIS</h5>
+              <span id="surat-total-badge" class="badge bg-dark">0 surat</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover surat-table align-middle mb-0">
+                <thead class="table-dark">
+                  <tr>
+                    <th style="width:55px">No</th>
+                    <th>No. Surat Resmi</th>
+                    <th>Jenis Surat</th>
+                    <th>Perihal / Agenda</th>
+                    <th>Tujuan Surat</th>
+                    <th>Tanggal Keluar</th>
+                    <th style="width:130px">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-surat"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB DOWNLOAD BERKAS -->
+        <div id="tab-berkas" class="tab-content d-none">
+          <h3>Download Berkas OSIS</h3>
+          <p class="text-muted">Unduh dokumen, panduan, atau berkas kegiatan yang telah diunggah oleh Pembina.</p>
+          <div class="row mt-3">
+            <div id="box-upload-pembina" class="col-md-4 d-none">
+              <div class="card p-3 border-info">
+                <h5 class="fw-bold text-info mb-3">Upload Berkas Baru (Pembina)</h5>
+                <form onsubmit="handleUploadFile(event)">
+                  <div class="mb-3">
+                    <label class="form-label">Nama / Judul Dokumen</label>
+                    <input type="text" id="uploadNamaDoc" class="form-control" required placeholder="Contoh: Proposal SK Kegiatan">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Pilih Berkas File</label>
+                    <input type="file" id="uploadFileInput" class="form-control" required>
+                  </div>
+                  <button type="submit" id="btnSubmitUpload" class="btn btn-info text-white w-100">Upload Berkas</button>
+                </form>
+              </div>
+            </div>
+
+            <div id="box-list-berkas" class="col-md-12">
+              <div class="card p-3">
+                <h5 class="mb-3">Daftar Berkas Tersedia</h5>
+                <table class="table table-hover align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width: 50px;">No</th>
+                      <th>Tanggal Upload</th>
+                      <th>Nama Dokumen</th>
+                      <th>Pengunggah</th>
+                      <th class="text-center" style="width: 180px;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-berkas"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB DISPENSASI -->
+        <div id="tab-dispensasi-buat" class="tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+              <h3 class="mb-1"><i class="bi bi-file-earmark-text text-warning me-2"></i>Buat Dispensasi</h3>
+              <p class="text-muted mb-0">Isi data secara dinamis. Surat dibuat langsung oleh aplikasi dengan format F4/Folio Portrait, menggunakan kop surat gambar yang ditentukan, serta tata letak surat dan tabel yang proporsional.</p>
+            </div>
+            <button type="button" class="btn btn-outline-secondary" onclick="resetFormDispensasi()"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+          </div>
+
+          <div class="card p-3 p-md-4 mb-4">
+            <form onsubmit="handleDispensasiSubmit(event)">
+              <div class="row">
+                <div class="col-md-6 mb-3"><label class="form-label fw-bold">Dasar surat</label><input type="text" id="dispDasarSurat" class="form-control" placeholder="Contoh: Surat Tugas / Surat Undangan" required></div>
+                <div class="col-md-6 mb-3"><label class="form-label fw-bold">Kegiatan</label><input type="text" id="dispKegiatan" class="form-control" required></div>
+                <div class="col-md-3 mb-3"><label class="form-label fw-bold">Hari</label><input type="text" id="dispHari" class="form-control" placeholder="Senin" required></div>
+                <div class="col-md-3 mb-3"><label class="form-label fw-bold">Tanggal</label><input type="date" id="dispTanggal" class="form-control" required></div>
+                <div class="col-md-3 mb-3"><label class="form-label fw-bold">Waktu</label><input type="text" id="dispWaktu" class="form-control" placeholder="08.00 - selesai" required></div>
+                <div class="col-md-3 mb-3"><label class="form-label fw-bold">Tempat</label><input type="text" id="dispTempat" class="form-control" required></div>
+                <div class="col-12 mb-3"><label class="form-label fw-bold">Perihal</label><textarea id="dispPerihal" class="form-control" rows="2" required></textarea></div>
+              </div>
+
+              <div class="border rounded p-3 bg-light mb-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <div>
+                    <h5 class="mb-0 fw-bold">Nama Siswa</h5>
+                    <small class="text-muted">Pilih Jabatan dan/atau Kelas. Hanya nama siswa yang sesuai hasil sortir yang akan ditampilkan.</small>
+                  </div>
+                  <div class="d-flex gap-2 align-items-end flex-wrap">
+                    <div>
+                      <label class="small fw-bold mb-1" for="dispFilterJabatan">Sortir Jabatan</label>
+                      <select id="dispFilterJabatan" class="form-select form-select-sm" style="min-width:210px" onchange="ubahFilterJabatanDispensasi(this.value)">
+                        <option value="">Semua Jabatan</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="small fw-bold mb-1" for="dispFilterKelas">Sortir Kelas</label>
+                      <select id="dispFilterKelas" class="form-select form-select-sm" style="min-width:170px" onchange="ubahFilterKelasDispensasi(this.value)">
+                        <option value="">Semua Kelas</option>
+                      </select>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="pilihSemuaSiswaDispensasi(true)">Pilih Semua</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="pilihSemuaSiswaDispensasi(false)">Kosongkan</button>
+                  </div>
+                </div>
+                <input type="search" id="dispCariSiswa" class="form-control mb-2" placeholder="Cari nama siswa..." oninput="filterSiswaDispensasi()">
+                <div id="dispDaftarSiswa" class="dispensasi-student-list"><div class="text-muted">Memuat nama siswa...</div></div>
+                <div class="small mt-2"><span id="dispJumlahSiswa" class="badge bg-primary">0 siswa dipilih</span></div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button type="submit" id="btnBuatDispensasi" class="btn btn-success"><i class="bi bi-printer"></i> Buat & Cetak Surat</button>
+                <button type="button" class="btn btn-outline-primary" onclick="switchTab('dispensasi-riwayat')"><i class="bi bi-clock-history"></i> Riwayat Dispensasi</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="hasilDispensasi" class="card p-3 d-none">
+            <h5 class="fw-bold mb-2"><i class="bi bi-check-circle text-success me-1"></i> Dispensasi berhasil dibuat</h5>
+            <p class="text-muted mb-3">Surat dibuat langsung oleh aplikasi dalam format F4/Folio Portrait. Gunakan tombol cetak untuk menyimpan PDF, atau buka Word untuk mengedit.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button id="linkDispPDF" class="btn btn-danger" type="button" onclick="cetakDispensasiTerakhir()"><i class="bi bi-file-earmark-pdf"></i> Cetak / Simpan PDF</button>
+              <a id="linkDispWord" class="btn btn-primary" target="_blank" rel="noopener"><i class="bi bi-file-earmark-word"></i> Buka Word</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-dispensasi-riwayat" class="tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div><h3 class="mb-1"><i class="bi bi-clock-history text-warning me-2"></i>Riwayat Dispensasi</h3><p class="text-muted mb-0">Daftar dokumen dispensasi yang pernah dibuat dari template.</p></div>
+            <button class="btn btn-outline-primary" type="button" onclick="loadRiwayatDispensasi()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+          </div>
+          <div class="card p-3">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-dark"><tr><th>No</th><th>Tanggal</th><th>Dasar Surat</th><th>Kegiatan</th><th>Nama Siswa</th><th>Dibuat Oleh</th><th class="text-center">Aksi</th></tr></thead>
+                <tbody id="tbl-riwayat-dispensasi"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Kelola Anggota -->
+        <div id="tab-anggota" class="tab-content d-none">
+          <h3>Kelola Anggota OSIS</h3>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="card p-3">
+                <h5 id="title-form-anggota" class="mb-3">Tambah Anggota</h5>
+                <form onsubmit="handleAnggotaSubmit(event)">
+                  <input type="hidden" id="anggotaId">
+                  <div class="mb-2"><label class="form-label">Nama Lengkap</label><input type="text" id="anggotaNama" class="form-control" required></div>
+                  <div class="mb-2">
+                    <label class="form-label">Sekbid</label>
+                    <select id="anggotaSekbid" class="form-select" required></select>
+                  </div>
+                  <div class="mb-2"><label class="form-label">Jabatan</label><input type="text" id="anggotaJabatan" class="form-control" placeholder="Contoh: Pembina / Ketua / Anggota" required></div>
+                  <div class="mb-2"><label class="form-label">Username</label><input type="text" id="anggotaUser" class="form-control" required></div>
+                  <div class="mb-3"><label class="form-label">Password</label><input type="password" id="anggotaPass" class="form-control" placeholder="Isi jika buat/ubah password"></div>
+                  <button type="submit" class="btn btn-primary w-100">Simpan Data</button>
+                  <button type="button" class="btn btn-link text-secondary w-100 mt-1" onclick="resetAnggotaForm()">Batal</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="card p-3">
+                <table class="table align-middle">
+                  <thead><tr><th>Nama</th><th>Sekbid</th><th>Jabatan</th><th>Username</th><th>Aksi</th></tr></thead>
+                  <tbody id="tbl-anggota"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Kelola Sekbid -->
+        <div id="tab-sekbid" class="tab-content d-none">
+          <h3>Kelola Sekbid</h3>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="card p-3">
+                <h5 class="mb-3">Tambah / Edit Sekbid</h5>
+                <form onsubmit="handleSekbidSubmit(event)">
+                  <input type="hidden" id="sekbidId">
+                  <div class="mb-3">
+                    <label class="form-label">Nama Sekbid</label>
+                    <input type="text" id="sekbidNama" class="form-control" placeholder="Contoh: Pembina OSIS / Sekbid 1" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">Simpan Sekbid</button>
+                  <button type="button" class="btn btn-link text-secondary w-100 mt-1" onclick="resetSekbidForm()">Batal</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="card p-3">
+                <table class="table align-middle">
+                  <thead><tr><th>ID</th><th>Nama Sekbid</th><th>Aksi</th></tr></thead>
+                  <tbody id="tbl-sekbid"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PROFIL ANGGOTA -->
+        <div id="tab-profil" class="tab-content d-none">
+          <h3>Profil Diri Anggota</h3>
+          <div class="row mt-3">
+            <div class="col-md-5">
+              <div class="card p-4 text-center">
+                <div class="mb-3">
+                  <img id="profil-page-avatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="user-avatar-lg shadow" alt="Foto Profil">
+                </div>
+                <h4 id="profil-nama" class="fw-bold mb-1">-</h4>
+                <p id="profil-jabatan" class="badge bg-primary text-wrap mb-3">-</p>
+                
+                <hr>
+                <form onsubmit="handleUpdateFotoProfil(event)">
+                  <div class="mb-3 text-start">
+                    <label class="form-label fw-bold">Ganti Foto Profil <span class="text-muted small">(Maksimal 500 KB)</span></label>
+                    <input type="file" id="inputFotoProfil" class="form-control" accept="image/*" required onchange="validateFileSize(this)">
+                  </div>
+                  <button type="submit" id="btnUploadFoto" class="btn btn-success w-100">Upload Foto Profil Baru</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-md-7">
+              <div class="card p-4">
+                <h5 class="fw-bold text-primary mb-3">Identitas Lengkap Anggota</h5>
+                <table class="table table-borderless fs-6">
+                  <tr>
+                    <td style="width: 140px;" class="fw-bold text-muted">ID Pengurus</td>
+                    <td style="width: 10px;">:</td>
+                    <td id="profil-id-val" class="fw-bold">-</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold text-muted">Nama Lengkap</td>
+                    <td>:</td>
+                    <td id="profil-nama-val">-</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold text-muted">Sekbid / Bidang</td>
+                    <td>:</td>
+                    <td id="profil-sekbid-val">-</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold text-muted">Jabatan</td>
+                    <td>:</td>
+                    <td id="profil-jabatan-val">-</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold text-muted">Username</td>
+                    <td>:</td>
+                    <td id="profil-user-val">-</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIT KALENDER -->
+<div class="modal fade" id="modalKalender" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="modalKalenderTitle">Jadwal Kegiatan</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="simpanKalenderUI(event)">
+          <input type="hidden" id="kalenderId">
+          <input type="hidden" id="kalenderTanggal">
+          <div class="mb-3"><label class="form-label">Tanggal</label><input type="text" id="kalenderTanggalTampil" class="form-control" readonly></div>
+          <div class="mb-3"><label class="form-label">Kegiatan</label><input type="text" id="kalenderKegiatan" class="form-control" placeholder="Contoh: Rapat Pengurus"></div>
+          <div class="mb-3"><label class="form-label">Catatan</label><textarea id="kalenderCatatan" class="form-control" rows="4" placeholder="Catatan / agenda kegiatan"></textarea></div>
+          <div id="kalender-form-actions" class="text-end">
+            <button type="button" class="btn btn-outline-danger me-2 d-none" id="btnHapusKalender" onclick="hapusKalenderUI()">Hapus</button>
+            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PENGUMUMAN SAAT LOGIN -->
+<div class="modal fade" id="modalPengumumanLogin" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title"><i class="bi bi-megaphone-fill me-2"></i>Pengumuman</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="isi-pengumuman-login"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RINCIAN KEHADIRAN ANGGOTA -->
+<div class="modal fade" id="modalRincian" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="modalRincianTitle">Rincian Kehadiran Anggota</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th style="width: 40px;">No</th>
+              <th>Tanggal</th>
+              <th>Jenis Kegiatan</th>
+              <th style="width: 100px;">Status</th>
+              <th>Keterangan</th>
+              <th style="width: 80px;" class="text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-modal-rincian"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentUser = null;
+  let currentKegiatanAktif = '';
+  let globalRekapPembina = [];
+  let globalRekapPembinaTampil = [];
+  let kalenderTanggalAktif = new Date();
+  let globalKalender = [];
+  let globalPengumuman = [];
+  let currentRincianAnggota = null;
+  let globalDispensasiSiswa = [];
+
+  function validateFileSize(input) {
+    if (input.files && input.files[0]) {
+      const fileSize = input.files[0].size / 1024; // KB
+      if (fileSize > 500) {
+        alert('Ukuran file terlalu besar (' + fileSize.toFixed(1) + ' KB)! Maksimal ukuran file adalah 500 KB.');
+        input.value = '';
+      }
+    }
+  }
+
+  function isUserPembina() {
+    if (!currentUser) return false;
+    const sekbid = (currentUser.sekbid || '').trim().toLowerCase();
+    const jabatan = (currentUser.jabatan || '').trim().toLowerCase();
+    
+    return jabatan === 'pembina osis' || sekbid === 'pembina osis' || jabatan === 'admin' || sekbid === 'admin';
+  }
+
+  function putarSalamLogin() {
+    if (!('speechSynthesis' in window)) return;
+
+    const pesan = 'Assalamualaikum Warahmatullahi Wabarakatuh, Selamat Datang di Aplikasi Mandala Cendekia SMK Negeri 1 Purwoasri.';
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(pesan);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    } catch (err) {
+      console.warn('Suara sambutan tidak dapat diputar:', err);
+    }
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = true;
+    btn.innerText = 'Memproses...';
+
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value;
+
+    google.script.run
+      .withSuccessHandler(res => {
+        btn.disabled = false;
+        btn.innerText = 'Masuk';
+
+        if (res && res.success) {
+          currentUser = res.user;
+          document.getElementById('login-section').classList.add('d-none');
+          document.getElementById('dashboard-section').classList.remove('d-none');
+
+          updateUserProfileUI();
+          putarSalamLogin();
+
+          if (isUserPembina()) {
+            document.getElementById('box-pembina-kegiatan').classList.remove('d-none');
+            document.getElementById('nav-rekap-pembina').classList.remove('d-none');
+            document.getElementById('nav-kalender').classList.remove('d-none');
+            document.getElementById('nav-pengumuman').classList.remove('d-none');
+            document.getElementById('btn-tambah-pengumuman').classList.remove('d-none');
+            document.getElementById('nav-surat').classList.remove('d-none');
+            document.getElementById('nav-anggota').classList.remove('d-none');
+            document.getElementById('nav-sekbid').classList.remove('d-none');
+            document.getElementById('box-upload-pembina').classList.remove('d-none');
+            document.getElementById('box-list-berkas').className = "col-md-8";
+          } else {
+            document.getElementById('box-pembina-kegiatan').classList.add('d-none');
+            document.getElementById('nav-rekap-pembina').classList.add('d-none');
+            document.getElementById('nav-kalender').classList.remove('d-none');
+            document.getElementById('nav-pengumuman').classList.remove('d-none');
+            document.getElementById('btn-tambah-pengumuman').classList.add('d-none');
+            document.getElementById('nav-surat').classList.add('d-none');
+            document.getElementById('nav-anggota').classList.add('d-none');
+            document.getElementById('nav-sekbid').classList.add('d-none');
+            document.getElementById('box-upload-pembina').classList.add('d-none');
+            document.getElementById('box-list-berkas').className = "col-md-12";
+          }
+
+          loadAllData();
+        } else {
+          alert((res && res.message) ? res.message : 'Login gagal.');
+        }
+      })
+      .withFailureHandler(err => {
+        btn.disabled = false;
+        btn.innerText = 'Masuk';
+        alert(
+          'Terjadi kesalahan saat membaca data Pengurus: ' +
+          (err && err.message ? err.message : err)
+        );
+      })
+      .checkLogin(u, p);
+  }
+
+  function updateUserProfileUI() {
+    if (!currentUser) return;
+    document.getElementById('user-display-name').innerText = currentUser.nama;
+    document.getElementById('user-info').innerText = `${currentUser.jabatan}`;
+
+    const defaultAvatar = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+    const foto = currentUser.fotoUrl || defaultAvatar;
+
+    document.getElementById('sidebar-avatar').src = foto;
+    document.getElementById('profil-page-avatar').src = foto;
+
+    document.getElementById('profil-nama').innerText = currentUser.nama;
+    document.getElementById('profil-jabatan').innerText = `${currentUser.jabatan} - ${currentUser.sekbid}`;
+    document.getElementById('profil-id-val').innerText = currentUser.id;
+    document.getElementById('profil-nama-val').innerText = currentUser.nama;
+    document.getElementById('profil-sekbid-val').innerText = currentUser.sekbid;
+    document.getElementById('profil-jabatan-val').innerText = currentUser.jabatan;
+    document.getElementById('profil-user-val').innerText = currentUser.username;
+  }
+
+  function handleUpdateFotoProfil(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnUploadFoto');
+    const input = document.getElementById('inputFotoProfil');
+
+    if (!input.files || input.files.length === 0) {
+      alert('Pilih foto terlebih dahulu!');
+      return;
+    }
+
+    const file = input.files[0];
+    const reader = new FileReader();
+
+    btn.disabled = true;
+    btn.innerText = 'Mengunggah...';
+
+    reader.onload = function(evt) {
+      if (!evt.target || !evt.target.result) {
+        alert('Gagal membaca file foto.');
+        btn.disabled = false;
+        btn.innerText = 'Upload Foto Profil Baru';
+        return;
+      }
+
+      const payload = {
+        fileName: file.name,
+        mimeType: file.type,
+        data: evt.target.result.split(',')[1]
+      };
+
+      google.script.run.withSuccessHandler(res => {
+        btn.disabled = false;
+        btn.innerText = 'Upload Foto Profil Baru';
+        if (res && res.success) {
+          alert('Foto profil berhasil diperbarui!');
+          currentUser.fotoUrl = res.fotoUrl;
+          updateUserProfileUI();
+          input.value = '';
+        } else {
+          alert('Gagal mengunggah foto: ' + (res ? res.message : 'Kesalahan sistem'));
+        }
+      }).updateFotoProfil(currentUser.id, {
+        ...payload,
+        username: currentUser.username
+      });
+    };
+
+    reader.onerror = function() {
+      alert('Terjadi kesalahan membaca berkas.');
+      btn.disabled = false;
+      btn.innerText = 'Upload Foto Profil Baru';
+    };
+
+    reader.readAsDataURL(file);
+  }
+
+  function logout() {
+    location.reload();
+  }
+
+  function switchTab(tabName, event) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('d-none'));
+    document.querySelectorAll('.sidebar a').forEach(el => el.classList.remove('active'));
+    
+    document.getElementById(`tab-${tabName}`).classList.remove('d-none');
+    if (event && event.target) {
+      event.target.classList.add('active');
+    }
+
+    if (tabName === 'absensi') loadJenisKegiatan();
+    if (tabName === 'rekap') loadRekap();
+    if (tabName === 'rekap-pembina') loadRekapPembina();
+    if (tabName === 'kalender') loadKalenderKegiatanUI();
+    if (tabName === 'pengumuman') loadPengumumanUI();
+    if (tabName === 'surat') { loadSurat(true); bukaFormSurat(false); }
+    if (tabName === 'berkas') loadBerkas();
+    if (tabName === 'dispensasi-buat') loadSiswaDispensasi();
+    if (tabName === 'dispensasi-riwayat') loadRiwayatDispensasi();
+    if (tabName === 'jurnal') loadJurnal();
+    if (tabName === 'anggota') loadAnggota();
+    if (tabName === 'sekbid') loadSekbid();
+  }
+
+  function loadAllData() {
+    loadJenisKegiatan();
+    loadSekbid();
+    loadAnggota();
+    loadRekap();
+    loadJurnal();
+    loadBerkas();
+    loadSiswaDispensasi();
+    loadRiwayatDispensasi();
+    loadSuratConnection();
+    loadSurat(false);
+    loadKalenderKegiatanUI();
+    loadPengumumanUI(true);
+    startSuratAutoRefresh();
+  }
+
+  // --- DISPENSASI ---
+  function toggleDispensasiMenu(event) {
+    if (event) event.preventDefault();
+    const menu = document.getElementById('dispensasi-submenu');
+    const icon = document.getElementById('dispensasi-chevron');
+    if (!menu) return;
+    menu.classList.toggle('d-none');
+    if (icon) { icon.classList.toggle('bi-chevron-down'); icon.classList.toggle('bi-chevron-up'); }
+  }
+
+  function loadSiswaDispensasi() {
+    const box = document.getElementById('dispDaftarSiswa');
+    if (!box) return;
+    box.innerHTML = '<div class="text-muted">Memuat nama siswa...</div>';
+    google.script.run.withSuccessHandler(list => {
+      globalDispensasiSiswa = Array.isArray(list) ? list : [];
+      populateFilterDispensasi_();
+      renderSiswaDispensasi();
+    }).withFailureHandler(err => {
+      globalDispensasiSiswa = [];
+      box.innerHTML = '<div class="text-danger">Gagal membaca nama siswa: ' + escapeHtmlKalender(err && err.message ? err.message : err) + '</div>';
+    }).getUsersForDispensasi();
+  }
+
+  let filterJabatanDispensasi = '';
+  let filterKelasDispensasi = '';
+
+  function getSelectedDispensasiIds_() {
+    return new Set(Array.from(document.querySelectorAll('.disp-siswa-check:checked'))
+      .map(x => String(x.getAttribute('data-id') || '')));
+  }
+
+  function compareTextDispensasi_(a, b) {
+    return String(a || '-').localeCompare(String(b || '-'), 'id', { numeric: true, sensitivity: 'base' });
+  }
+
+  function uniqueDispensasiValues_(field) {
+    const values = globalDispensasiSiswa
+      .map(x => String(x && x[field] || '').replace(/\u00A0/g, ' ').trim())
+      .filter(v => v && v !== '-');
+    return Array.from(new Set(values)).sort(compareTextDispensasi_);
+  }
+
+  function populateFilterDispensasi_() {
+    const jabatanEl = document.getElementById('dispFilterJabatan');
+    const kelasEl = document.getElementById('dispFilterKelas');
+    if (!jabatanEl || !kelasEl) return;
+
+    const jabatanValues = uniqueDispensasiValues_('jabatan');
+    const kelasValues = uniqueDispensasiValues_('kelas');
+    jabatanEl.innerHTML = '<option value="">Semua Jabatan</option>' + jabatanValues.map(v =>
+      '<option value="' + escapeAttrDispensasi(v) + '">' + escapeHtmlKalender(v) + '</option>'
+    ).join('');
+    kelasEl.innerHTML = '<option value="">Semua Kelas</option>' + kelasValues.map(v =>
+      '<option value="' + escapeAttrDispensasi(v) + '">' + escapeHtmlKalender(v) + '</option>'
+    ).join('');
+
+    jabatanEl.value = filterJabatanDispensasi;
+    kelasEl.value = filterKelasDispensasi;
+  }
+
+  function renderSiswaDispensasi() {
+    const box = document.getElementById('dispDaftarSiswa');
+    if (!box) return;
+    const selectedIds = getSelectedDispensasiIds_();
+    const q = (document.getElementById('dispCariSiswa')?.value || '').trim().toLowerCase();
+
+    let list = globalDispensasiSiswa.filter(x => {
+      const nama = String(x.nama || '').toLowerCase();
+      const jabatan = String(x.jabatan || '').trim();
+      const kelas = String(x.kelas || '').trim();
+      const cocokNama = !q || nama.includes(q);
+      const cocokJabatan = !filterJabatanDispensasi || jabatan === filterJabatanDispensasi;
+      const cocokKelas = !filterKelasDispensasi || kelas === filterKelasDispensasi;
+      return cocokNama && cocokJabatan && cocokKelas;
+    });
+
+    // Hanya nama yang memenuhi filter yang ditampilkan.
+    list = list.slice().sort((a, b) => {
+      const c1 = compareTextDispensasi_(a.kelas, b.kelas);
+      return c1 || compareTextDispensasi_(a.nama, b.nama);
+    });
+
+    if (!list.length) {
+      box.innerHTML = '<div class="text-muted p-2">Tidak ada nama siswa yang sesuai dengan sortir Jabatan/Kelas.</div>';
+      updateJumlahSiswaDispensasi();
+      return;
+    }
+
+    box.innerHTML = list.map(x => {
+      const checked = selectedIds.has(String(x.id)) ? ' checked' : '';
+      const jabatan = x.jabatan && x.jabatan !== '-' ? ' • Jabatan: ' + escapeHtmlKalender(x.jabatan) : '';
+      return '<label class="dispensasi-student-item"><input type="checkbox" class="form-check-input me-2 disp-siswa-check" value="' + escapeAttrDispensasi(x.nama) + '" data-id="' + escapeAttrDispensasi(x.id) + '" data-kelas="' + escapeAttrDispensasi(x.kelas || '') + '" data-jabatan="' + escapeAttrDispensasi(x.jabatan || '') + '"' + checked + ' onchange="updateJumlahSiswaDispensasi()"> <span><strong>' + escapeHtmlKalender(x.nama) + '</strong><small class="d-block text-muted">Kelas: ' + escapeHtmlKalender(x.kelas || '-') + jabatan + '</small></span></label>';
+    }).join('');
+    updateJumlahSiswaDispensasi();
+  }
+
+  function escapeAttrDispensasi(v) { return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function ubahFilterJabatanDispensasi(value) {
+    filterJabatanDispensasi = String(value || '').trim();
+    renderSiswaDispensasi();
+  }
+
+  function ubahFilterKelasDispensasi(value) {
+    filterKelasDispensasi = String(value || '').trim();
+    renderSiswaDispensasi();
+  }
+
+  function filterSiswaDispensasi() { renderSiswaDispensasi(); }
+  function pilihSemuaSiswaDispensasi(checked) { document.querySelectorAll('.disp-siswa-check').forEach(x => x.checked = checked); updateJumlahSiswaDispensasi(); }
+  function updateJumlahSiswaDispensasi() {
+    const n = document.querySelectorAll('.disp-siswa-check:checked').length;
+    const badge = document.getElementById('dispJumlahSiswa');
+    if (badge) badge.textContent = n + ' siswa dipilih';
+  }
+
+  function resetFormDispensasi() {
+    const form = document.querySelector('#tab-dispensasi-buat form');
+    if (form) form.reset();
+    document.getElementById('dispCariSiswa').value = '';
+    filterJabatanDispensasi = '';
+    filterKelasDispensasi = '';
+    populateFilterDispensasi_();
+    document.getElementById('hasilDispensasi').classList.add('d-none');
+    renderSiswaDispensasi();
+  }
+
+  let lastDispensasiPrintHtml = '';
+
+  function openPrintDispensasi(htmlDoc) {
+    const w = window.open('', '_blank');
+    if (!w) {
+      alert('Pop-up diblokir browser. Izinkan pop-up untuk aplikasi ini, lalu klik Cetak / Simpan PDF.');
+      return;
+    }
+    w.document.open();
+    w.document.write(htmlDoc);
+    w.document.close();
+
+    // Pastikan kop/gambar sudah selesai dimuat sebelum dialog cetak dibuka.
+    const printWhenReady = function() {
+      const images = Array.from(w.document.images || []);
+      const waitImages = images.map(img => new Promise(resolve => {
+        if (img.complete) return resolve();
+        img.onload = img.onerror = resolve;
+      }));
+
+      const waitFonts = (w.document.fonts && w.document.fonts.ready)
+        ? w.document.fonts.ready.catch(() => {})
+        : Promise.resolve();
+
+      Promise.all([Promise.all(waitImages), waitFonts]).then(function() {
+        // Beri browser waktu menyelesaikan layout F4/Folio sebelum dialog cetak.
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            try {
+              w.focus();
+              w.print();
+            } catch (e) {}
+          });
+        });
+      });
+    };
+
+    if (w.document.readyState === 'complete') printWhenReady();
+    else w.onload = printWhenReady;
+  }
+
+  function cetakDispensasiTerakhir() {
+    if (!lastDispensasiPrintHtml) return alert('Belum ada surat dispensasi yang dibuat.');
+    openPrintDispensasi(lastDispensasiPrintHtml);
+  }
+
+  function handleDispensasiSubmit(e) {
+    e.preventDefault();
+    const siswa = Array.from(document.querySelectorAll('.disp-siswa-check:checked')).map(x => ({
+      id: x.getAttribute('data-id') || '',
+      nama: x.value,
+      kelas: x.getAttribute('data-kelas') || ''
+    }));
+    if (!siswa.length) return alert('Centang minimal satu nama siswa yang mengikuti kegiatan.');
+
+    // Buka jendela cetak sejak klik pengguna agar tidak diblokir setelah
+    // callback server selesai.
+    const printWin = window.open('', '_blank');
+    if (printWin) {
+      printWin.document.write('<html><body style="font-family:Arial;padding:30px">Menyiapkan surat dispensasi...</body></html>');
+      printWin.document.close();
+    }
+
+    const btn = document.getElementById('btnBuatDispensasi');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Membuat surat...';
+
+    const payload = {
+      dasarSurat: document.getElementById('dispDasarSurat').value.trim(),
+      kegiatan: document.getElementById('dispKegiatan').value.trim(),
+      hari: document.getElementById('dispHari').value.trim(),
+      tanggal: document.getElementById('dispTanggal').value,
+      waktu: document.getElementById('dispWaktu').value.trim(),
+      tempat: document.getElementById('dispTempat').value.trim(),
+      perihal: document.getElementById('dispPerihal').value.trim(),
+      siswa: siswa,
+      dibuatOleh: currentUser ? currentUser.nama : ''
+    };
+
+    google.script.run.withSuccessHandler(res => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-printer"></i> Buat & Cetak Surat';
+
+      if (!res || !res.success) {
+        if (printWin && !printWin.closed) printWin.close();
+        return alert((res && res.message) || 'Gagal membuat dispensasi.');
+      }
+
+      lastDispensasiPrintHtml = res.printHtml || '';
+      document.getElementById('hasilDispensasi').classList.remove('d-none');
+      document.getElementById('linkDispWord').href = res.wordUrl || '#';
+
+      // Cetak otomatis berdasarkan surat yang baru dibuat.
+      if (printWin && !printWin.closed) {
+        printWin.document.open();
+        printWin.document.write(lastDispensasiPrintHtml);
+        printWin.document.close();
+        printWin.onload = function() {
+          const images = Array.from(printWin.document.images || []);
+          const waitImages = images.map(img => new Promise(resolve => {
+            if (img.complete) return resolve();
+            img.onload = img.onerror = resolve;
+          }));
+          Promise.all(waitImages).then(function() {
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                try { printWin.focus(); printWin.print(); } catch (e) {}
+              });
+            });
+          });
+        };
+      } else {
+        openPrintDispensasi(lastDispensasiPrintHtml);
+      }
+
+      loadRiwayatDispensasi();
+    }).withFailureHandler(err => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-printer"></i> Buat & Cetak Surat';
+      if (printWin && !printWin.closed) printWin.close();
+      alert('Gagal membuat dispensasi: ' + (err && err.message ? err.message : err));
+    }).buatDispensasi(payload);
+  }
+
+  function loadRiwayatDispensasi() {
+    const tbody = document.getElementById('tbl-riwayat-dispensasi');
+    if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Memuat riwayat...</td></tr>';
+    google.script.run.withSuccessHandler(list => {
+      if (!list || !list.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Belum ada riwayat dispensasi.</td></tr>'; return; }
+      tbody.innerHTML = list.map((x,i) => '<tr><td>'+(i+1)+'</td><td>'+escapeHtmlKalender(x.tanggal || '-')+'</td><td>'+escapeHtmlKalender(x.dasarSurat || '-')+'</td><td>'+escapeHtmlKalender(x.kegiatan || '-')+'</td><td style="white-space:pre-line;min-width:220px">'+escapeHtmlKalender((x.namaSiswa||'').replace(/, /g,'\n'))+'</td><td>'+escapeHtmlKalender(x.dibuatOleh || '-')+'</td><td class="text-center"><a href="'+escapeAttrDispensasi(x.wordUrl)+'" target="_blank" class="btn btn-sm btn-primary" title="Word"><i class="bi bi-file-earmark-word"></i></a></td></tr>').join('');
+    }).withFailureHandler(err => { tbody.innerHTML = '<tr><td colspan="7" class="text-center text-danger">Gagal membaca riwayat: '+escapeHtmlKalender(err && err.message ? err.message : err)+'</td></tr>'; }).getRiwayatDispensasi();
+  }
+
+  // --- KALENDER KEGIATAN ---
+  function formatTanggalInputKalender(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function escapeHtmlKalender(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+
+  function loadKalenderKegiatanUI() {
+    const y = kalenderTanggalAktif.getFullYear();
+    const m = kalenderTanggalAktif.getMonth() + 1;
+    google.script.run.withSuccessHandler(list => {
+      globalKalender = list || [];
+      renderKalenderKegiatan();
+    }).getKalenderKegiatan(y, m);
+  }
+
+  function ubahBulanKalender(delta) {
+    kalenderTanggalAktif = new Date(kalenderTanggalAktif.getFullYear(), kalenderTanggalAktif.getMonth() + delta, 1);
+    loadKalenderKegiatanUI();
+  }
+
+  function keBulanKalenderHariIni() {
+    const now = new Date();
+    kalenderTanggalAktif = new Date(now.getFullYear(), now.getMonth(), 1);
+    loadKalenderKegiatanUI();
+  }
+
+  function renderKalenderKegiatan() {
+    const title = document.getElementById('kalender-bulan-judul');
+    const tbody = document.getElementById('body-kalender');
+    if (!title || !tbody) return;
+    const namaBulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    title.innerText = `${namaBulan[kalenderTanggalAktif.getMonth()]} ${kalenderTanggalAktif.getFullYear()}`;
+    tbody.innerHTML = '';
+
+    const y = kalenderTanggalAktif.getFullYear();
+    const m = kalenderTanggalAktif.getMonth();
+    const first = new Date(y, m, 1);
+    const days = new Date(y, m + 1, 0).getDate();
+    const start = first.getDay();
+    const map = {};
+    (globalKalender || []).forEach(x => map[x.tanggal] = x);
+
+    let day = 1;
+    for (let row = 0; row < 6; row++) {
+      const tr = document.createElement('tr');
+      for (let col = 0; col < 7; col++) {
+        const td = document.createElement('td');
+        td.style.minHeight = '105px';
+        td.style.height = '105px';
+        td.style.verticalAlign = 'top';
+        if ((row === 0 && col < start) || day > days) {
+          td.innerHTML = '<div class="text-muted">&nbsp;</div>';
+        } else {
+          const dateObj = new Date(y, m, day);
+          const iso = formatTanggalInputKalender(dateObj);
+          const item = map[iso];
+          const today = formatTanggalInputKalender(new Date()) === iso;
+          td.innerHTML = `<div class="d-flex justify-content-between align-items-start"><span class="fw-bold ${today ? 'text-primary' : ''}">${day}</span>${today ? '<span class="badge bg-primary">Hari ini</span>' : ''}</div>`;
+          if (item) {
+            td.innerHTML += `<div class="mt-2"><div class="fw-bold text-primary small">${escapeHtmlKalender(item.kegiatan || 'Kegiatan')}</div><div class="small text-muted" style="white-space:pre-wrap">${escapeHtmlKalender(item.catatan || '')}</div></div>`;
+          } else if (isUserPembina()) {
+            td.innerHTML += '<div class="small text-muted mt-2"><i class="bi bi-plus-circle"></i> Tambah jadwal</div>';
+          }
+          td.style.cursor = isUserPembina() || item ? 'pointer' : 'default';
+          if (isUserPembina() || item) td.onclick = () => bukaFormKalender(iso, item || null);
+        }
+        tr.appendChild(td);
+        if (row > 0 || col >= start) day++;
+      }
+      tbody.appendChild(tr);
+      if (day > days) break;
+    }
+  }
+
+  function bukaFormKalender(tanggal, item) {
+    if (!isUserPembina() && item) {
+      document.getElementById('modalKalenderTitle').innerText = 'Jadwal Kegiatan';
+    } else if (!isUserPembina()) return;
+    else document.getElementById('modalKalenderTitle').innerText = item ? 'Edit Jadwal Kegiatan' : 'Tambah Jadwal Kegiatan';
+
+    document.getElementById('kalenderId').value = item ? item.id : '';
+    document.getElementById('kalenderTanggal').value = tanggal;
+    document.getElementById('kalenderTanggalTampil').value = new Date(tanggal + 'T00:00:00').toLocaleDateString('id-ID');
+    document.getElementById('kalenderKegiatan').value = item ? (item.kegiatan || '') : '';
+    document.getElementById('kalenderCatatan').value = item ? (item.catatan || '') : '';
+
+    const actions = document.getElementById('kalender-form-actions');
+    if (isUserPembina()) {
+      actions.classList.remove('d-none');
+      document.getElementById('btnHapusKalender').classList.toggle('d-none', !item);
+      document.getElementById('kalenderKegiatan').disabled = false;
+      document.getElementById('kalenderCatatan').disabled = false;
+    } else {
+      actions.classList.add('d-none');
+      document.getElementById('kalenderKegiatan').disabled = true;
+      document.getElementById('kalenderCatatan').disabled = true;
+    }
+    new bootstrap.Modal(document.getElementById('modalKalender')).show();
+  }
+
+  function simpanKalenderUI(e) {
+    e.preventDefault();
+    if (!isUserPembina()) return alert('Hanya Pembina OSIS/Admin yang dapat mengubah kalender.');
+    const payload = {
+      id: document.getElementById('kalenderId').value,
+      tanggal: document.getElementById('kalenderTanggal').value,
+      kegiatan: document.getElementById('kalenderKegiatan').value,
+      catatan: document.getElementById('kalenderCatatan').value,
+      username: currentUser.username,
+      oleh: currentUser.nama
+    };
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.success) {
+        bootstrap.Modal.getInstance(document.getElementById('modalKalender')).hide();
+        loadKalenderKegiatanUI();
+      } else alert(res ? res.message : 'Gagal menyimpan jadwal.');
+    }).saveKalenderKegiatan(payload);
+  }
+
+  function hapusKalenderUI() {
+    if (!isUserPembina()) return;
+    const id = document.getElementById('kalenderId').value;
+    if (!id || !confirm('Hapus jadwal kegiatan pada tanggal ini?')) return;
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.success) {
+        bootstrap.Modal.getInstance(document.getElementById('modalKalender')).hide();
+        loadKalenderKegiatanUI();
+      } else alert(res ? res.message : 'Gagal menghapus jadwal.');
+    }).deleteKalenderKegiatan(id, currentUser.username);
+  }
+
+  // --- PENGUMUMAN ---
+  function setTodayPengumuman() {
+    const input = document.getElementById('pengumumanTanggal');
+    if (input && !input.value) input.value = formatTanggalInputKalender(new Date());
+  }
+
+  function loadPengumumanUI(showLoginPopup) {
+    google.script.run.withSuccessHandler(list => {
+      globalPengumuman = list || [];
+      renderPengumumanUI();
+      if (showLoginPopup) tampilkanPengumumanAwalLogin();
+    }).getPengumuman();
+  }
+
+  function renderPengumumanUI() {
+    const box = document.getElementById('list-pengumuman');
+    if (!box) return;
+    box.innerHTML = '';
+    const list = globalPengumuman || [];
+    if (!list.length) {
+      box.innerHTML = '<div class="col-12"><div class="card p-4 text-center text-muted">Belum ada pengumuman.</div></div>';
+      return;
+    }
+    list.forEach(item => {
+      const action = isUserPembina() ? `<div class="mt-3"><button class="btn btn-sm btn-outline-primary me-1" onclick="editPengumumanUI('${item.id}')">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="hapusPengumumanUI('${item.id}')">Hapus</button></div>` : '';
+      box.innerHTML += `<div class="col-md-6"><div class="card p-4 h-100"><div class="d-flex justify-content-between align-items-start"><h5 class="fw-bold text-primary mb-1">${escapeHtmlKalender(item.judul)}</h5><span class="badge ${item.aktif ? 'bg-success' : 'bg-secondary'}">${item.aktif ? 'Aktif' : 'Tidak aktif'}</span></div><div class="small text-muted mb-2">${escapeHtmlKalender(item.tanggal)}${item.oleh ? ' • ' + escapeHtmlKalender(item.oleh) : ''}</div><div style="white-space:pre-wrap">${escapeHtmlKalender(item.isi)}</div>${action}</div></div>`;
+    });
+  }
+
+  function bukaFormPengumuman(item) {
+    if (!isUserPembina()) return;
+    document.getElementById('box-form-pengumuman').classList.remove('d-none');
+    document.getElementById('judul-form-pengumuman').innerText = item ? 'Edit Pengumuman' : 'Tambah Pengumuman';
+    document.getElementById('pengumumanId').value = item ? item.id : '';
+    document.getElementById('pengumumanTanggal').value = item ? item.tanggal : '';
+    document.getElementById('pengumumanJudul').value = item ? item.judul : '';
+    document.getElementById('pengumumanIsi').value = item ? item.isi : '';
+    document.getElementById('pengumumanAktif').checked = item ? item.aktif : true;
+    setTodayPengumuman();
+  }
+
+  function editPengumumanUI(id) {
+    const item = globalPengumuman.find(x => String(x.id) === String(id));
+    if (item) bukaFormPengumuman(item);
+  }
+
+  function tutupFormPengumuman() {
+    document.getElementById('box-form-pengumuman').classList.add('d-none');
+  }
+
+  function simpanPengumumanUI(e) {
+    e.preventDefault();
+    if (!isUserPembina()) return alert('Hanya Pembina OSIS/Admin yang dapat mengubah pengumuman.');
+    const payload = {
+      id: document.getElementById('pengumumanId').value,
+      tanggal: document.getElementById('pengumumanTanggal').value,
+      judul: document.getElementById('pengumumanJudul').value,
+      isi: document.getElementById('pengumumanIsi').value,
+      aktif: document.getElementById('pengumumanAktif').checked,
+      username: currentUser.username,
+      oleh: currentUser.nama
+    };
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.success) {
+        tutupFormPengumuman();
+        loadPengumumanUI(false);
+      } else alert(res ? res.message : 'Gagal menyimpan pengumuman.');
+    }).savePengumuman(payload);
+  }
+
+  function hapusPengumumanUI(id) {
+    if (!isUserPembina() || !confirm('Hapus pengumuman ini?')) return;
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.success) loadPengumumanUI(false);
+      else alert(res ? res.message : 'Gagal menghapus pengumuman.');
+    }).deletePengumuman(id, currentUser.username);
+  }
+
+  function tampilkanPengumumanAwalLogin() {
+    const aktif = (globalPengumuman || []).filter(x => x.aktif);
+    if (!aktif.length) return;
+    const box = document.getElementById('isi-pengumuman-login');
+    box.innerHTML = aktif.slice(0, 10).map(item => `<div class="border-bottom pb-3 mb-3"><h5 class="fw-bold text-primary mb-1">${escapeHtmlKalender(item.judul)}</h5><div class="small text-muted mb-2">${escapeHtmlKalender(item.tanggal)}</div><div style="white-space:pre-wrap">${escapeHtmlKalender(item.isi)}</div></div>`).join('');
+    new bootstrap.Modal(document.getElementById('modalPengumumanLogin')).show();
+  }
+
+  // --- PENOMORAN SURAT RESMI OSIS ---
+  let globalSuratList = [];
+  let suratRefreshTimer = null;
+
+  function escapeHtmlSurat(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function setTodaySurat() {
+    const input = document.getElementById('suratTanggal');
+    if (!input || input.value) return;
+    const d = new Date();
+    const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+    input.value = local.toISOString().slice(0, 10);
+  }
+
+  function bukaFormSurat(show = true) {
+    const card = document.getElementById('surat-form-card');
+    if (!card) return;
+    card.classList.toggle('d-none', !show);
+    setTodaySurat();
+  }
+
+  function tutupFormSurat() {
+    const card = document.getElementById('surat-form-card');
+    if (card) card.classList.add('d-none');
+  }
+
+  function resetSuratForm() {
+    document.getElementById('suratId').value = '';
+    document.getElementById('suratTanggal').value = '';
+    document.getElementById('suratNo').value = '';
+    document.getElementById('suratJenis').value = '';
+    document.getElementById('suratPerihal').value = '';
+    document.getElementById('suratTujuan').value = '';
+    document.getElementById('surat-form-title').innerText = 'Buat Nomor Surat Baru';
+    document.getElementById('btnSubmitSurat').innerHTML =
+      '<i class="bi bi-save"></i> Simpan ke Spreadsheet';
+    setTodaySurat();
+  }
+
+  function generateNomorSurat(e) {
+    const jenis = document.getElementById('suratJenis').value.trim();
+    const btn = e && e.currentTarget ? e.currentTarget : null;
+    if (btn) btn.disabled = true;
+
+    const tanggal = document.getElementById('suratTanggal').value;
+    google.script.run.withSuccessHandler(noSurat => {
+      if (btn) btn.disabled = false;
+      document.getElementById('suratNo').value = noSurat || '';
+    }).withFailureHandler(err => {
+      if (btn) btn.disabled = false;
+      alert('Gagal membuat nomor otomatis: ' + (err && err.message ? err.message : err));
+    }).getNextNomorSurat(jenis, tanggal);
+  }
+
+  function loadSuratConnection() {
+    google.script.run.withSuccessHandler(info => {
+      const alertBox = document.getElementById('surat-connection-alert');
+      const text = document.getElementById('surat-connection-text');
+
+      if (!info || !info.success) {
+        alertBox.className = 'alert alert-danger py-2 surat-status mb-3';
+        text.innerText = (info && info.message) || 'Spreadsheet Surat tidak dapat diakses.';
+        return;
+      }
+
+      alertBox.className = 'alert alert-success py-2 surat-status mb-3';
+      text.innerHTML = '<strong>Tersambung.</strong> ' +
+        escapeHtmlSurat(info.spreadsheetName) +
+        ' &rarr; sheet <strong>' + escapeHtmlSurat(info.sheetName) +
+        '</strong> (gid ' + info.gid + ')';
+    }).withFailureHandler(err => {
+      const alertBox = document.getElementById('surat-connection-alert');
+      const text = document.getElementById('surat-connection-text');
+      alertBox.className = 'alert alert-danger py-2 surat-status mb-3';
+      text.innerText = 'Gagal menghubungkan Spreadsheet Surat: ' +
+        (err && err.message ? err.message : err);
+    }).getSuratConnectionInfo();
+  }
+
+  function loadSurat(showStatus) {
+    const table = document.getElementById('tbl-surat');
+    if (!table) return;
+
+    const card = document.getElementById('tab-surat');
+    if (showStatus && card) card.classList.add('surat-refreshing');
+
+    google.script.run.withSuccessHandler(list => {
+      globalSuratList = Array.isArray(list) ? list : [];
+      renderTableSurat(globalSuratList);
+      if (card) card.classList.remove('surat-refreshing');
+    }).withFailureHandler(err => {
+      if (card) card.classList.remove('surat-refreshing');
+      table.innerHTML =
+        '<tr><td colspan="7" class="text-center text-danger py-4">Gagal membaca data surat: ' +
+        escapeHtmlSurat(err && err.message ? err.message : err) + '</td></tr>';
+    }).getSuratList();
+  }
+
+  function renderTableSurat(list) {
+    const tbody = document.getElementById('tbl-surat');
+    const badge = document.getElementById('surat-total-badge');
+    tbody.innerHTML = '';
+
+    if (badge) badge.innerText = (list ? list.length : 0) + ' surat';
+
+    if (!list || !list.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="text-center text-muted py-4">' +
+        'Belum ada surat. Data dari Spreadsheet akan muncul otomatis di sini.' +
+        '</td></tr>';
+      return;
+    }
+
+    list.forEach((row, index) => {
+      const safeId = encodeURIComponent(row.id || '');
+      tbody.innerHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td class="surat-number">${escapeHtmlSurat(row.noSurat || '-')}</td>
+          <td>${escapeHtmlSurat(row.jenisSurat || '-')}</td>
+          <td>${escapeHtmlSurat(row.perihal || '-')}</td>
+          <td>${escapeHtmlSurat(row.tujuan || '-')}</td>
+          <td>${escapeHtmlSurat(row.tanggal || '-')}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-warning me-1" title="Edit"
+                    onclick="editSuratByIndex(${index})">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" title="Hapus"
+                    onclick="hapusSurat('${safeId}')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>`;
+    });
+  }
+
+  function editSuratByIndex(index) {
+    const item = globalSuratList[index];
+    if (!item) return;
+
+    document.getElementById('suratId').value = item.id || '';
+    document.getElementById('suratTanggal').value = item.tanggalIso || '';
+    document.getElementById('suratNo').value = item.noSurat || '';
+    document.getElementById('suratJenis').value = item.jenisSurat || '';
+    document.getElementById('suratPerihal').value = item.perihal || '';
+    document.getElementById('suratTujuan').value = item.tujuan || '';
+    document.getElementById('surat-form-title').innerText = 'Edit Surat Resmi';
+    document.getElementById('btnSubmitSurat').innerHTML =
+      '<i class="bi bi-save"></i> Perbarui di Spreadsheet';
+
+    bukaFormSurat(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function hapusSurat(encodedId) {
+    const id = decodeURIComponent(encodedId || '');
+    if (!id || !confirm('Hapus surat ini dari Spreadsheet Surat?')) return;
+
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.success) {
+        loadSurat(true);
+      } else {
+        alert((res && res.message) || 'Surat gagal dihapus.');
+      }
+    }).withFailureHandler(err => {
+      alert('Gagal menghapus surat: ' + (err && err.message ? err.message : err));
+    }).deleteSurat(id);
+  }
+
+  function handleSuratSubmit(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('btnSubmitSurat');
+    const payload = {
+      id: document.getElementById('suratId').value.trim(),
+      tanggal: document.getElementById('suratTanggal').value,
+      noSurat: document.getElementById('suratNo').value.trim(),
+      jenisSurat: document.getElementById('suratJenis').value.trim(),
+      perihal: document.getElementById('suratPerihal').value.trim(),
+      tujuan: document.getElementById('suratTujuan').value.trim()
+    };
+
+    if (!payload.noSurat || !payload.jenisSurat ||
+        !payload.perihal || !payload.tujuan) {
+      alert('Lengkapi No. Surat, Jenis Surat, Perihal, dan Tujuan.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML =
+      '<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...';
+
+    google.script.run.withSuccessHandler(res => {
+      btn.disabled = false;
+
+      if (!res || !res.success) {
+        btn.innerHTML = '<i class="bi bi-save"></i> Simpan ke Spreadsheet';
+        alert((res && res.message) || 'Gagal menyimpan surat.');
+        return;
+      }
+
+      alert(res.mode === 'update'
+        ? 'Data surat berhasil diperbarui.'
+        : 'Surat berhasil disimpan dan langsung masuk ke daftar penomoran.');
+
+      resetSuratForm();
+      tutupFormSurat();
+      loadSurat(true);
+    }).withFailureHandler(err => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-save"></i> Simpan ke Spreadsheet';
+      alert('Gagal menyimpan surat: ' + (err && err.message ? err.message : err));
+    }).saveSurat(payload);
+  }
+
+  function startSuratAutoRefresh() {
+    if (suratRefreshTimer) clearInterval(suratRefreshTimer);
+    suratRefreshTimer = setInterval(() => {
+      if (currentUser && isUserPembina()) loadSurat(false);
+    }, 15000);
+  }
+
+  function loadJenisKegiatan() {
+    google.script.run.withSuccessHandler(kegiatan => {
+      currentKegiatanAktif = kegiatan || '';
+      const container = document.getElementById('container-kegiatan-aktif');
+      const label = document.getElementById('label-kegiatan-aktif');
+      const inputPembina = document.getElementById('inputJenisKegiatan');
+
+      if (inputPembina) inputPembina.value = currentKegiatanAktif;
+
+      if (currentKegiatanAktif) {
+        label.innerText = currentKegiatanAktif;
+        container.classList.remove('d-none');
+      } else {
+        container.classList.add('d-none');
+      }
+    }).getJenisKegiatanAktif();
+  }
+
+  function simpanJenisKegiatan() {
+    const keg = document.getElementById('inputJenisKegiatan').value;
+    google.script.run.withSuccessHandler(res => {
+      alert('Jenis kegiatan berhasil disimpan!');
+      loadJenisKegiatan();
+    }).setJenisKegiatanAktif(keg);
+  }
+
+  function kosongkanJenisKegiatan() {
+    google.script.run.withSuccessHandler(res => {
+      document.getElementById('inputJenisKegiatan').value = '';
+      loadJenisKegiatan();
+    }).setJenisKegiatanAktif('');
+  }
+
+  // --- JURNAL KEGIATAN ---
+  let globalJurnalList = [];
+
+  function handleJurnalSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnSubmitJurnal');
+    btn.disabled = true;
+    btn.innerText = 'Memproses...';
+
+    const id = document.getElementById('jurnalId').value;
+    const kegiatan = document.getElementById('jurnalKegiatan').value;
+    const catatan = document.getElementById('jurnalCatatan').value;
+    const existingFoto = document.getElementById('jurnalExistingFoto').value;
+    const fotoInput = document.getElementById('jurnalFoto');
+
+    const sendPayload = (fileData) => {
+      const payload = {
+        id: id,
+        kegiatan: kegiatan,
+        catatan: catatan,
+        sekbid: currentUser ? currentUser.sekbid : '',
+        existingFoto: existingFoto,
+        fileData: fileData
+      };
+
+      google.script.run.withSuccessHandler(() => {
+        btn.disabled = false;
+        btn.innerText = 'Simpan Jurnal';
+        alert('Jurnal berhasil disimpan!');
+        resetJurnalForm();
+        loadJurnal();
+      }).saveJurnal(payload);
+    };
+
+    if (fotoInput.files && fotoInput.files.length > 0) {
+      const file = fotoInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        if (!evt.target || !evt.target.result) {
+          alert('Gagal membaca foto.');
+          btn.disabled = false;
+          btn.innerText = 'Simpan Jurnal';
+          return;
+        }
+        sendPayload({
+          fileName: file.name,
+          mimeType: file.type,
+          data: evt.target.result.split(',')[1]
+        });
+      };
+      reader.readAsDataURL(file);
+    } else {
+      sendPayload(null);
+    }
+  }
+
+  function loadJurnal() {
+    google.script.run.withSuccessHandler(data => {
+      globalJurnalList = data || [];
+      const tbody = document.getElementById('tbl-jurnal');
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Belum ada riwayat kegiatan.</td></tr>';
+        return;
+      }
+
+      data.forEach((row, index) => {
+        const btnFoto = row.fotoUrl 
+          ? `<a href="${row.fotoUrl}" target="_blank" class="btn btn-sm btn-outline-info">Lihat Foto</a>` 
+          : '<span class="text-muted small">-</span>';
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${row.tanggal}</td>
+            <td class="fw-bold">${row.kegiatan}</td>
+            <td>${row.sekbid}</td>
+            <td>${row.catatan || '-'}</td>
+            <td>${btnFoto}</td>
+            <td>
+              <button class="btn btn-sm btn-warning" onclick="editJurnal(${index})">Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="hapusJurnal('${row.id}')">Hapus</button>
+            </td>
+          </tr>`;
+      });
+    }).withFailureHandler(err => {
+      const tbody = document.getElementById('tbl-jurnal');
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Gagal membaca data jurnal: ' + String(err && err.message ? err.message : err) + '</td></tr>';
+    }).getJurnalList();
+  }
+
+  function editJurnal(index) {
+    const item = globalJurnalList[index];
+    if (!item) return;
+
+    document.getElementById('jurnalId').value = item.id;
+    document.getElementById('jurnalKegiatan').value = item.kegiatan;
+    document.getElementById('jurnalCatatan').value = item.catatan;
+    document.getElementById('jurnalExistingFoto').value = item.fotoUrl;
+    document.getElementById('jurnal-form-title').innerText = 'Edit Jurnal Kegiatan';
+  }
+
+  function hapusJurnal(id) {
+    if (confirm('Apakah Anda yakin ingin menghapus catatan jurnal ini?')) {
+      google.script.run.withSuccessHandler(() => {
+        alert('Jurnal berhasil dihapus!');
+        loadJurnal();
+      }).deleteJurnal(id);
+    }
+  }
+
+  function resetJurnalForm() {
+    document.getElementById('jurnalId').value = '';
+    document.getElementById('jurnalKegiatan').value = '';
+    document.getElementById('jurnalCatatan').value = '';
+    document.getElementById('jurnalFoto').value = '';
+    document.getElementById('jurnalExistingFoto').value = '';
+    document.getElementById('jurnal-form-title').innerText = 'Tambah Kegiatan';
+  }
+
+  // --- SEKBID ---
+  function escapeHtmlSekbid(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function loadSekbid() {
+    const tbody = document.getElementById('tbl-sekbid');
+    const select = document.getElementById('anggotaSekbid');
+    if (!tbody || !select) return;
+
+    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Memuat data Sekbid...</td></tr>';
+    select.innerHTML = '<option value="">-- Pilih Sekbid --</option>';
+
+    google.script.run
+      .withSuccessHandler(data => {
+        tbody.innerHTML = '';
+        select.innerHTML = '<option value="">-- Pilih Sekbid --</option>';
+
+        if (!Array.isArray(data) || data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Belum ada Sekbid.</td></tr>';
+          return;
+        }
+
+        data.forEach(item => {
+          const id = String(item.id == null ? '' : item.id);
+          const nama = String(item.nama == null ? '' : item.nama);
+
+          const tr = document.createElement('tr');
+
+          const tdId = document.createElement('td');
+          tdId.textContent = id;
+
+          const tdNama = document.createElement('td');
+          tdNama.textContent = nama;
+
+          const tdAksi = document.createElement('td');
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn btn-sm btn-outline-warning';
+          btnEdit.textContent = 'Edit';
+          btnEdit.onclick = () => editSekbid(id, nama);
+
+          tdAksi.appendChild(btnEdit);
+          tr.appendChild(tdId);
+          tr.appendChild(tdNama);
+          tr.appendChild(tdAksi);
+          tbody.appendChild(tr);
+
+          const option = document.createElement('option');
+          option.value = nama;
+          option.textContent = nama;
+          select.appendChild(option);
+        });
+      })
+      .withFailureHandler(err => {
+        tbody.innerHTML =
+          '<tr><td colspan="3" class="text-center text-danger">Gagal membaca data Sekbid: ' +
+          escapeHtmlSekbid(err && err.message ? err.message : err) +
+          '</td></tr>';
+      })
+      .getSekbidList();
+  }
+
+  function handleSekbidSubmit(e) {
+    e.preventDefault();
+
+    const id = document.getElementById('sekbidId').value.trim();
+    const nama = document.getElementById('sekbidNama').value.trim();
+
+    if (!nama) {
+      alert('Nama Sekbid wajib diisi.');
+      return;
+    }
+
+    const btn = e.target.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'Menyimpan...';
+    }
+
+    const selesai = (res) => {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = 'Simpan Sekbid';
+      }
+
+      if (!res || res.success === false) {
+        alert((res && res.message) ? res.message : 'Data Sekbid gagal disimpan.');
+        return;
+      }
+
+      resetSekbidForm();
+      loadSekbid();
+      alert(id ? 'Data Sekbid berhasil diperbarui.' : 'Sekbid berhasil ditambahkan.');
+    };
+
+    const gagal = (err) => {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = 'Simpan Sekbid';
+      }
+      alert('Gagal menyimpan Sekbid: ' + (err && err.message ? err.message : err));
+    };
+
+    if (id) {
+      google.script.run
+        .withSuccessHandler(selesai)
+        .withFailureHandler(gagal)
+        .updateSekbid(id, nama);
+    } else {
+      google.script.run
+        .withSuccessHandler(selesai)
+        .withFailureHandler(gagal)
+        .addSekbid(nama);
+    }
+  }
+
+  function editSekbid(id, nama) {
+    document.getElementById('sekbidId').value = String(id == null ? '' : id);
+    document.getElementById('sekbidNama').value = String(nama == null ? '' : nama);
+  }
+
+  function resetSekbidForm() {
+    document.getElementById('sekbidId').value = '';
+    document.getElementById('sekbidNama').value = '';
+  }
+
+  // --- ANGGOTA ---
+  function escapeHtmlAnggota(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function loadAnggota() {
+    const tbody = document.getElementById('tbl-anggota');
+    if (!tbody) return;
+
+    tbody.innerHTML =
+      '<tr><td colspan="5" class="text-center text-muted">Memuat data anggota...</td></tr>';
+
+    google.script.run
+      .withSuccessHandler(data => {
+        tbody.innerHTML = '';
+
+        if (!Array.isArray(data) || data.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" class="text-center text-muted">Belum ada anggota.</td></tr>';
+          return;
+        }
+
+        data.forEach(item => {
+          const tr = document.createElement('tr');
+
+          ['nama','sekbid','jabatan','username'].forEach(key => {
+            const td = document.createElement('td');
+            td.textContent = item[key] || '';
+            tr.appendChild(td);
+          });
+
+          const tdAksi = document.createElement('td');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm btn-outline-warning';
+          btn.textContent = 'Edit';
+          btn.onclick = () => editAnggota(
+            item.id, item.nama, item.sekbid, item.jabatan, item.username
+          );
+          tdAksi.appendChild(btn);
+          tr.appendChild(tdAksi);
+          tbody.appendChild(tr);
+        });
+      })
+      .withFailureHandler(err => {
+        tbody.innerHTML =
+          '<tr><td colspan="5" class="text-center text-danger">Gagal membaca data anggota: ' +
+          escapeHtmlAnggota(err && err.message ? err.message : err) +
+          '</td></tr>';
+      })
+      .getAnggotaList();
+  }
+
+  function handleAnggotaSubmit(e) {
+    e.preventDefault();
+
+    const payload = {
+      id: document.getElementById('anggotaId').value,
+      nama: document.getElementById('anggotaNama').value.trim(),
+      sekbid: document.getElementById('anggotaSekbid').value,
+      jabatan: document.getElementById('anggotaJabatan').value.trim(),
+      username: document.getElementById('anggotaUser').value.trim(),
+      password: document.getElementById('anggotaPass').value
+    };
+
+    if (!payload.nama) {
+      alert('Nama anggota wajib diisi.');
+      return;
+    }
+
+    const btn = e.target.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'Menyimpan...';
+    }
+
+    google.script.run
+      .withSuccessHandler(res => {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Simpan Anggota';
+        }
+
+        if (!res || res.success === false) {
+          alert(res && res.message ? res.message : 'Data anggota gagal disimpan.');
+          return;
+        }
+
+        resetAnggotaForm();
+        loadAnggota();
+        alert(payload.id ? 'Data anggota berhasil diperbarui.' : 'Anggota berhasil ditambahkan.');
+      })
+      .withFailureHandler(err => {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Simpan Anggota';
+        }
+        alert('Gagal menyimpan data anggota: ' +
+          (err && err.message ? err.message : err));
+      })
+      .saveAnggota(payload);
+  }
+
+  function editAnggota(id, nama, sekbid, jabatan, username) {
+    document.getElementById('anggotaId').value = id;
+    document.getElementById('anggotaNama').value = nama;
+    document.getElementById('anggotaSekbid').value = sekbid;
+    document.getElementById('anggotaJabatan').value = jabatan;
+    document.getElementById('anggotaUser').value = username;
+    document.getElementById('title-form-anggota').innerText = 'Edit Anggota';
+  }
+
+  function resetAnggotaForm() {
+    document.getElementById('anggotaId').value = '';
+    document.getElementById('anggotaNama').value = '';
+    document.getElementById('anggotaSekbid').value = '';
+    document.getElementById('anggotaJabatan').value = '';
+    document.getElementById('anggotaUser').value = '';
+    document.getElementById('anggotaPass').value = '';
+    document.getElementById('title-form-anggota').innerText = 'Tambah Anggota';
+  }
+
+  // --- ABSENSI ---
+  function handleAbsensiSubmit(e) {
+    e.preventDefault();
+    const payload = {
+      nama: currentUser.nama,
+      sekbid: currentUser.sekbid,
+      jabatan: currentUser.jabatan,
+      status: document.getElementById('absenStatus').value,
+      keterangan: document.getElementById('absenKet').value,
+      jenisKegiatan: currentKegiatanAktif
+    };
+    google.script.run.withSuccessHandler(() => {
+      alert('Absensi berhasil terkirim!');
+      document.getElementById('absenKet').value = '';
+      loadRekap();
+    }).submitAbsensi(payload);
+  }
+
+  function loadRekap() {
+    const namaUser = currentUser ? currentUser.nama : '';
+    const isPembina = isUserPembina();
+
+    google.script.run.withSuccessHandler(res => {
+      document.getElementById('total-hadir').innerText = res.akumulasi.hadir;
+      document.getElementById('total-izin').innerText = res.akumulasi.izin;
+      document.getElementById('total-sakit').innerText = res.akumulasi.sakit;
+      document.getElementById('total-alpha').innerText = res.akumulasi.alpha;
+
+      const tbody = document.getElementById('tbl-rekap');
+      tbody.innerHTML = '';
+
+      if (!res.detail || res.detail.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">Belum ada data absensi.</td></tr>';
+        return;
+      }
+
+      res.detail.forEach((row, index) => {
+        let badgeColor = 'secondary';
+        const st = (row.status || '').toLowerCase();
+        if (st === 'hadir') badgeColor = 'success';
+        else if (st === 'izin') badgeColor = 'warning';
+        else if (st === 'sakit') badgeColor = 'info';
+        else if (st === 'alpha') badgeColor = 'danger';
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${row.tanggal || '-'}</td>
+            <td class="fw-bold">${row.nama || '-'}</td>
+            <td>${row.sekbid || '-'}</td>
+            <td>${row.jabatan || '-'}</td>
+            <td><span class="badge bg-${badgeColor}">${row.status || '-'}</span></td>
+            <td>${row.keterangan || '-'}</td>
+            <td><span class="badge bg-outline-secondary text-dark border">${row.jenisKegiatan || '-'}</span></td>
+          </tr>`;
+      });
+    }).withFailureHandler(err => {
+      document.getElementById('total-hadir').innerText = '0';
+      document.getElementById('total-izin').innerText = '0';
+      document.getElementById('total-sakit').innerText = '0';
+      document.getElementById('total-alpha').innerText = '0';
+      document.getElementById('tbl-rekap').innerHTML = '<tr><td colspan="8" class="text-center text-danger">Gagal membaca data absensi: ' + String(err && err.message ? err.message : err) + '</td></tr>';
+    }).getRekapAbsensi(namaUser, isPembina);
+  }
+
+  // --- REKAP PEMBINA & FILTER JENIS KEGIATAN + JABATAN ---
+  function loadRekapPembina() {
+    google.script.run.withSuccessHandler(list => {
+      globalRekapPembina = list || [];
+      populateFilterJenisKegiatanOption();
+      populateFilterJabatanPembinaOption();
+      filterRekapPembinaByKegiatan();
+    }).withFailureHandler(err => {
+      globalRekapPembina = [];
+      const tbody = document.getElementById('tbl-body-rekap-pembina');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="11" class="text-center text-danger">Gagal membaca rekap absensi: ' + String(err && err.message ? err.message : err) + '</td></tr>';
+    }).getRekapPembina();
+  }
+
+  function populateFilterJenisKegiatanOption() {
+    const select = document.getElementById('filterJenisKegiatanPembina');
+    select.innerHTML = '<option value="ALL">-- Semua Jenis Kegiatan --</option>';
+    let setKegiatan = new Set();
+    globalRekapPembina.forEach(anggota => {
+      (anggota.riwayatKegiatan || []).forEach(r => { if (r.kegiatan && r.kegiatan !== '-') setKegiatan.add(r.kegiatan.trim()); });
+    });
+    Array.from(setKegiatan).sort((a,b)=>String(a).localeCompare(String(b),'id')).forEach(keg => {
+      select.innerHTML += `<option value="${escapeHtmlFilterPembina_(keg)}">${escapeHtmlFilterPembina_(keg)}</option>`;
+    });
+  }
+
+  function getSelectedJabatanPembina() {
+    return Array.from(document.querySelectorAll('.filter-jabatan-pembina-check:checked')).map(el=>String(el.value||'').trim()).filter(Boolean);
+  }
+
+  function populateFilterJabatanPembinaOption() {
+    const box=document.getElementById('listFilterJabatanPembina'); if(!box) return;
+    const currentSelected=new Set(getSelectedJabatanPembina()); const jabatanSet=new Set();
+    globalRekapPembina.forEach(item=>{ const j=String(item.jabatan||'').replace(/ /g,' ').trim(); if(j&&j!=='-') jabatanSet.add(j); });
+    const list=Array.from(jabatanSet).sort((a,b)=>String(a).localeCompare(String(b),'id',{sensitivity:'base'}));
+    if(!list.length){ box.innerHTML='<div class="small text-muted">Belum ada data jabatan.</div>'; updateLabelFilterJabatanPembina_(); return; }
+    const centangSemua=currentSelected.size===0;
+    box.innerHTML=list.map(j=>`<label class="filter-jabatan-pembina-item"><input type="checkbox" class="form-check-input filter-jabatan-pembina-check" value="${escapeAttrFilterPembina_(j)}" ${centangSemua||currentSelected.has(j)?'checked':''} onchange="filterRekapPembinaByKegiatan()"><span>${escapeHtmlFilterPembina_(j)}</span></label>`).join('');
+    updateLabelFilterJabatanPembina_();
+  }
+
+  function setSemuaFilterJabatanPembina(checked){ document.querySelectorAll('.filter-jabatan-pembina-check').forEach(el=>el.checked=!!checked); updateLabelFilterJabatanPembina_(); filterRekapPembinaByKegiatan(); }
+
+  function updateLabelFilterJabatanPembina_(){
+    const label=document.getElementById('labelFilterJabatanPembina'); if(!label) return;
+    const checks=Array.from(document.querySelectorAll('.filter-jabatan-pembina-check')), selected=checks.filter(el=>el.checked);
+    if(!checks.length||selected.length===checks.length) label.innerText='Semua Jabatan';
+    else if(!selected.length) label.innerText='Tidak ada jabatan';
+    else if(selected.length===1) label.innerText=selected[0].value;
+    else label.innerText=`${selected.length} Jabatan Dipilih`;
+  }
+
+  function resetFilterRekapPembina(){
+    const kegiatan=document.getElementById('filterJenisKegiatanPembina'); if(kegiatan) kegiatan.value='ALL';
+    const urutan=document.getElementById('filterUrutanKehadiranPembina'); if(urutan) urutan.value='HADIR_DESC';
+    setSemuaFilterJabatanPembina(true);
+  }
+
+  function escapeHtmlFilterPembina_(value){ return String(value==null?'':value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+  function escapeAttrFilterPembina_(value){ return escapeHtmlFilterPembina_(value); }
+
+  function filterRekapPembinaByKegiatan(){
+    const selectedKegiatan=document.getElementById('filterJenisKegiatanPembina').value;
+    const selectedUrutan=document.getElementById('filterUrutanKehadiranPembina')?document.getElementById('filterUrutanKehadiranPembina').value:'HADIR_DESC';
+    const selectedJabatan=getSelectedJabatanPembina(); const printInfo=document.getElementById('print-filter-info'); updateLabelFilterJabatanPembina_();
+    const byJabatan=globalRekapPembina.filter(item=>selectedJabatan.some(j=>j.toLowerCase()===String(item.jabatan||'').trim().toLowerCase()));
+    let filteredList;
+    if(selectedKegiatan==='ALL'){
+      printInfo.innerText=selectedJabatan.length&&selectedJabatan.length<document.querySelectorAll('.filter-jabatan-pembina-check').length?`Jabatan: ${selectedJabatan.join(', ')}`:'';
+      filteredList=byJabatan.map(item=>({nama:item.nama,sekbid:item.sekbid,jabatan:item.jabatan,hadir:Number(item.hadir)||0,izin:Number(item.izin)||0,sakit:Number(item.sakit)||0,alpha:Number(item.alpha)||0,total:Number(item.total)||0,riwayatKegiatan:item.riwayatKegiatan||[]}));
+    }else{
+      printInfo.innerText=`Kegiatan: ${selectedKegiatan}`+(selectedJabatan.length?` • Jabatan: ${selectedJabatan.join(', ')}`:'');
+      filteredList=byJabatan.map(item=>{
+        const rf=(item.riwayatKegiatan||[]).filter(r=>String(r.kegiatan).trim().toLowerCase()===selectedKegiatan.trim().toLowerCase());
+        let hh=0,ii=0,ss=0,aa=0; rf.forEach(r=>{const st=(r.status||'').toLowerCase(); if(st==='hadir')hh++; else if(st==='izin')ii++; else if(st==='sakit')ss++; else if(st==='alpha')aa++;});
+        return {nama:item.nama,sekbid:item.sekbid,jabatan:item.jabatan,hadir:hh,izin:ii,sakit:ss,alpha:aa,total:rf.length,riwayatKegiatan:rf};
+      });
+    }
+    filteredList.sort((a,b)=>{const pctA=a.total>0?(a.hadir/a.total)*100:0,pctB=b.total>0?(b.hadir/b.total)*100:0;if(pctB!==pctA)return selectedUrutan==='HADIR_ASC'?pctA-pctB:pctB-pctA;if(b.hadir!==a.hadir)return selectedUrutan==='HADIR_ASC'?a.hadir-b.hadir:b.hadir-a.hadir;return String(a.nama).localeCompare(String(b.nama),'id');});
+    renderTableRekapPembina(filteredList);
+  }
+
+  function renderTableRekapPembina(list) {
+    const tbody = document.getElementById('tbl-body-rekap-pembina');
+    tbody.innerHTML = '';
+
+    globalRekapPembinaTampil = Array.isArray(list) ? list.slice() : [];
+
+    if (!globalRekapPembinaTampil.length) {
+      tbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted">Belum ada data rekap.</td></tr>';
+      return;
+    }
+
+    globalRekapPembinaTampil.forEach((item, idx) => {
+      const pct = item.total > 0 ? ((item.hadir / item.total) * 100).toFixed(0) : 0;
+      tbody.innerHTML += `
+        <tr>
+          <td>${idx + 1}</td>
+          <td class="fw-bold">${item.nama}</td>
+          <td>${item.sekbid}</td>
+          <td>${item.jabatan}</td>
+          <td class="text-center fw-bold text-success">${item.hadir}</td>
+          <td class="text-center fw-bold text-warning">${item.izin}</td>
+          <td class="text-center fw-bold text-info">${item.sakit}</td>
+          <td class="text-center fw-bold text-danger">${item.alpha}</td>
+          <td class="text-center fw-bold">${item.total}</td>
+          <td class="text-center"><span class="badge bg-primary">${pct}%</span></td>
+          <td class="text-center no-print">
+            <button class="btn btn-sm btn-info text-white" onclick="bukaRincianKehadiranCustom(globalRekapPembinaTampil[${idx}])">Rincian</button>
+          </td>
+        </tr>`;
+    });
+  }
+
+  function bukaRincianKehadiranCustom(dataAnggota) {
+    if (!dataAnggota) return;
+    currentRincianAnggota = dataAnggota;
+
+    document.getElementById('modalRincianTitle').innerText = `Rincian Kehadiran: ${dataAnggota.nama}`;
+    const tbody = document.getElementById('tbl-modal-rincian');
+    tbody.innerHTML = '';
+
+    if (!dataAnggota.riwayatKegiatan || dataAnggota.riwayatKegiatan.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Belum ada riwayat presensi tercatat.</td></tr>';
+    } else {
+      dataAnggota.riwayatKegiatan.forEach((r, idx) => {
+        let badgeColor = 'secondary';
+        const st = (r.status || '').toLowerCase();
+        if (st === 'hadir') badgeColor = 'success';
+        else if (st === 'izin') badgeColor = 'warning';
+        else if (st === 'sakit') badgeColor = 'info';
+        else if (st === 'alpha') badgeColor = 'danger';
+
+        const rowId = r.idRow || r.id || '';
+        const btnHapus = isUserPembina() ? 
+          `<button class="btn btn-sm btn-outline-danger" title="Hapus Presensi Double" onclick="hapusAbsensiRincian('${rowId}', '${dataAnggota.nama}', '${r.kegiatan}', '${r.tanggal}')"><i class="bi bi-trash"></i> Hapus</button>` : '-';
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${r.tanggal}</td>
+            <td class="fw-bold">${r.kegiatan}</td>
+            <td><span class="badge bg-${badgeColor}">${r.status}</span></td>
+            <td>${r.keterangan || '-'}</td>
+            <td class="text-center">${btnHapus}</td>
+          </tr>`;
+      });
+    }
+
+    const modal = new bootstrap.Modal(document.getElementById('modalRincian'));
+    modal.show();
+  }
+
+  function hapusAbsensiRincian(idRow, nama, kegiatan, tanggal) {
+    if (!confirm(`Hapus absensi ${nama} pada kegiatan "${kegiatan}" (Tanggal: ${tanggal})?`)) return;
+
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.success) {
+        alert('Data absensi berhasil dihapus!');
+        
+        // Refresh data modal rincian jika modal masih terbuka
+        if (currentRincianAnggota) {
+          currentRincianAnggota.riwayatKegiatan = currentRincianAnggota.riwayatKegiatan.filter(
+            r => String(r.idRow || r.id) !== String(idRow)
+          );
+          bukaRincianKehadiranCustom(currentRincianAnggota);
+        }
+        
+        // Reload rekap utama
+        loadRekapPembina();
+        loadRekap();
+      } else {
+        alert('Gagal menghapus absensi: ' + (res ? res.message : 'Kesalahan sistem'));
+      }
+    }).deleteAbsensiRow(idRow, currentUser ? currentUser.username : '');
+  }
+
+  // --- BERKAS & UPLOAD ---
+  function loadBerkas() {
+    google.script.run.withSuccessHandler(list => {
+      renderTableBerkas(list || [], isUserPembina());
+    }).getBerkasList();
+  }
+
+  function renderTableBerkas(listBerkas, isPembina) {
+    const tbody = document.getElementById('tbl-berkas');
+    tbody.innerHTML = '';
+
+    if (!listBerkas || listBerkas.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Belum ada berkas yang tersedia.</td></tr>';
+      return;
+    }
+
+    listBerkas.forEach((item, index) => {
+      let aksiHtml = `<a href="${item.url}" target="_blank" class="btn btn-success me-1"><i class="bi bi-download"></i> Buka</a>`;
+      
+      if (isPembina) {
+        aksiHtml += `
+          <button onclick="prosesEditBerkas('${item.id}', '${item.namaDokumen}')" class="btn btn-sm btn-warning text-white me-1">Edit</button>
+          <button onclick="prosesHapusBerkas('${item.id}')" class="btn btn-sm btn-danger">Hapus</button>`;
+      }
+
+      tbody.innerHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${item.tanggal}</td>
+          <td class="fw-bold">${item.namaDokumen}</td>
+          <td><span class="badge bg-secondary">${item.uploader}</span></td>
+          <td class="text-center">${aksiHtml}</td>
+        </tr>`;
+    });
+  }
+
+  function handleUploadFile(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnSubmitUpload');
+    const fileInput = document.getElementById('uploadFileInput');
+    const namaDoc = document.getElementById('uploadNamaDoc').value;
+
+    if (!fileInput.files || fileInput.files.length === 0) {
+      alert('Pilih berkas file terlebih dahulu!');
+      return;
+    }
+
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+
+    btn.disabled = true;
+    btn.innerText = 'Mengunggah...';
+
+    reader.onload = function(evt) {
+      if (!evt.target || !evt.target.result) {
+        alert('Gagal membaca berkas file.');
+        btn.disabled = false;
+        btn.innerText = 'Upload Berkas';
+        return;
+      }
+
+      const base64Data = evt.target.result.split(',')[1];
+      if (!base64Data) {
+        alert('Format berkas tidak valid!');
+        btn.disabled = false;
+        btn.innerText = 'Upload Berkas';
+        return;
+      }
+
+      const payload = {
+        fileName: file.name,
+        mimeType: file.type,
+        data: base64Data,
+        namaDokumen: namaDoc,
+        uploader: currentUser ? currentUser.nama : 'Pembina'
+      };
+
+      google.script.run.withSuccessHandler(res => {
+        btn.disabled = false;
+        btn.innerText = 'Upload Berkas';
+        if (res && res.success) {
+          alert('Berkas berhasil diupload!');
+          document.getElementById('uploadNamaDoc').value = '';
+          fileInput.value = '';
+          loadBerkas();
+        } else {
+          alert('Gagal mengunggah: ' + (res ? res.message : 'Kesalahan sistem'));
+        }
+      }).uploadFilePembina(payload);
+    };
+
+    reader.onerror = function() {
+      alert('Terjadi kesalahan saat membaca file.');
+      btn.disabled = false;
+      btn.innerText = 'Upload Berkas';
+    };
+
+    reader.readAsDataURL(file);
+  }
+
+  function prosesHapusBerkas(id) {
+    if (confirm("Apakah Anda yakin ingin menghapus berkas ini dari sistem dan Google Drive?")) {
+      google.script.run.withSuccessHandler(function(res) {
+        if (res && res.success) {
+          alert("Berkas berhasil dihapus!");
+          loadBerkas();
+        } else {
+          alert("Gagal menghapus: " + (res ? res.message : 'Kesalahan sistem'));
+        }
+      }).deleteBerkas(id);
+    }
+  }
+
+  function prosesEditBerkas(id, namaLama) {
+    const namaBaru = prompt("Ubah Nama Dokumen:", namaLama);
+    if (namaBaru && namaBaru.trim() !== "" && namaBaru !== namaLama) {
+      google.script.run.withSuccessHandler(function(res) {
+        if (res && res.success) {
+          alert("Nama berkas berhasil diperbarui!");
+          loadBerkas();
+        } else {
+          alert("Gagal mengubah: " + (res ? res.message : 'Kesalahan sistem'));
+        }
+      }).editBerkas(id, namaBaru.trim());
+    }
+  }
+
+  // --- DOWNLOAD CSV ---
+  function downloadCSV(tableId, filename) {
+    const table = document.getElementById(tableId);
+    let csv = [];
+    const rows = table.querySelectorAll('tr');
+
+    for (let i = 0; i < rows.length; i++) {
+      const row = [], cols = rows[i].querySelectorAll('td, th');
+      for (let j = 0; j < cols.length - 1; j++) {
+        let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s+)/gm, ' ');
+        data = data.replace(/"/g, '""');
+        row.push('"' + data + '"');
+      }
+      csv.push(row.join(','));
+    }
+
+    const csvFile = new Blob([csv.join('\n')], { type: 'text/csv' });
+    const downloadLink = document.createElement('a');
+    downloadLink.download = filename;
+    downloadLink.href = window.URL.createObjectURL(csvFile);
+    downloadLink.style.display = 'none';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+  }
+</script>
+
+</body>
+</html>
